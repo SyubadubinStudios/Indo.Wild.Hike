@@ -16,15 +16,15 @@ env:
 
 jobs:
   package:
-    name: ${{ matrix.rid }}
+    name: ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: windows-latest, rid: win-x64 }
-          - { os: ubuntu-24.04, rid: linux-x64 }
-          - { os: macos-latest, rid: osx-arm64 }
-          - { os: macos-latest, rid: osx-x64 }
+          - { os: windows-latest, name: windows, rids: win-x64 }
+          - { os: ubuntu-24.04, name: linux, rids: linux-x64 }
+          # Both Mac packages in one job: GitHub is often short of Macs, and this asks for one instead of two.
+          - { os: macos-latest, name: macos, rids: osx-arm64 osx-x64 }
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -46,12 +46,16 @@ jobs:
         if: runner.os == 'Windows'
         run: '[ -f "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" ] || choco install innosetup --no-progress -y'
       - name: Package
-        run: python packaging/package.py ${{ matrix.rid }}
+        run: for rid in ${{ matrix.rids }}; do python packaging/package.py $rid; done
       - uses: actions/upload-artifact@v4
         with:
-          name: installer-${{ matrix.rid }}
+          name: installer-${{ matrix.name }}
           path: artifacts/installers/*
           if-no-files-found: error
+
+      - name: Rules of the game (macOS)
+        if: runner.os == 'macOS'
+        run: dotnet test --project tests/IndoWildHike.Tests -c Release
 
       # A machine without a graphics card draws in software, so these steps ask whether the game lives, not how fast it is.
       - name: Install and play (Windows)
@@ -74,24 +78,26 @@ jobs:
           timeout 420 xvfb-run -a -s "-screen 0 1280x720x24" dbus-run-session indo-wild-hike || true
       - name: Install and play (macOS)
         if: runner.os == 'macOS'
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           mkdir look
-          hdiutil attach artifacts/installers/*.dmg -nobrowse -quiet
-          cp -R "/Volumes/Indo Wild Hike/Indo Wild Hike.app" "$RUNNER_TEMP/"
-          export IWH_DATA="$PWD/look/data" IWH_SELFTEST="$PWD/look/${{ matrix.rid }}.json"
-          "$RUNNER_TEMP/Indo Wild Hike.app/Contents/MacOS/IndoWildHike.Photino" &
-          game=$!
-          for _ in $(seq 84); do kill -0 $game 2>/dev/null || break; sleep 5; done
-          kill $game 2>/dev/null || true
+          for arch in arm64 x64; do # x64 runs through Rosetta here
+            hdiutil attach artifacts/installers/*-macos-$arch.dmg -nobrowse -quiet
+            rm -rf "$RUNNER_TEMP/Indo Wild Hike.app"
+            cp -R "/Volumes/Indo Wild Hike/Indo Wild Hike.app" "$RUNNER_TEMP/"
+            hdiutil detach "/Volumes/Indo Wild Hike" -force -quiet
+            IWH_DATA="$PWD/look/data-$arch" IWH_SELFTEST="$PWD/look/osx-$arch.json" "$RUNNER_TEMP/Indo Wild Hike.app/Contents/MacOS/IndoWildHike.Photino" &
+            game=$!
+            for _ in $(seq 84); do kill -0 $game 2>/dev/null || break; sleep 5; done
+            kill $game 2>/dev/null || true
+          done
       - name: Result
         run: |
-          cat look/*.json
-          grep -q '"ok": true' look/*.json
+          for rid in ${{ matrix.rids }}; do cat look/$rid.json; grep -q '"ok": true' look/$rid.json; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: look-${{ matrix.rid }}
+          name: look-${{ matrix.name }}
           path: |
             look/*.json
             look/*.jpg

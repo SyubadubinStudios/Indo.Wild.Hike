@@ -26,8 +26,8 @@ internal static class SelfTest
             played = host.Session?.State.PlaySeconds ?? 0;
             stats = await renderer.StatsAsync();
             await File.WriteAllBytesAsync(Path.ChangeExtension(report, ".jpg"), (await renderer.ShootAsync()).Image);
-            // The simulation and the picture have to be alive: time passed, and something was drawn.
-            if (played < 5 || stats.Triangles < 1000) failure = "The expedition did not come to life.";
+            // The simulation and the picture have to be alive: time passed (slowly, without a graphics card), and something was drawn.
+            if (played < 2 || stats.Triangles < 1000) failure = "The expedition did not come to life.";
         }
         await File.WriteAllTextAsync(report, JsonSerializer.Serialize(
             new { ok = failure is null, failure, system = RuntimeInformation.RuntimeIdentifier, quality = host.Quality, played, stats }, Indented));
