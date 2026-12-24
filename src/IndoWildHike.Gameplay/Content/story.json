@@ -1,0 +1,59 @@
+{
+  "echoes": [
+    { "id": "1", "x": 432, "z": -58, "yaw": -152, "title": ["Foto 1: Punggungan", "Photograph 1: The ridge"], "back": ["Di balik foto: 'Pasir Angin, lihat ke curug. Agustus 1979.'", "On the back: 'Windy Ridge, looking toward the falls. August 1979.'"], "seen": ["Di dalam foto, asap naik dari balik air terjun. Kini hanya kabut, tapi garis bukitnya sama persis.", "In the photograph, smoke rises beyond the falls. Now there is only mist, but the line of the hills is exactly the same."] },
+    { "id": "2", "x": 222, "z": -350, "yaw": 136, "reveals": "echo", "title": ["Foto 2: Curug", "Photograph 2: The falls"], "back": ["Di balik foto: 'Curug Sangkala. Anak-anak Suwung mandi di sini.'", "On the back: 'Sangkala Falls. The children of Suwung swim here.'"], "seen": ["Ada jalan setapak di sisi kiri air terjun. Di foto ia lebar dan ramai. Sekarang lumutnya baru saja diinjak orang.", "There is a path to the left of the falls. In the photograph it is wide and busy. Now the moss on it has just been stepped on."] },
+    { "id": "3", "x": 204, "z": -590, "yaw": -165, "reveals": "suwung", "title": ["Foto 3: Beringin", "Photograph 3: The banyan"], "back": ["Di balik foto: 'Gerbang kampung. Ucapkan punten.'", "On the back: 'The village gate. Say punten.'"], "seen": ["Di foto, seorang pemuda dua puluhan berdiri di bawah beringin. Wajahnya mirip Abah Karta.", "In the photograph a man of about twenty stands under the banyan. He looks like Abah Karta."] }
+  ],
+  "clues": {
+    "lenscap": { "title": ["Tutup lensa", "Lens cap"], "text": ["Tutup lensa 77 mm. Inisial D.P. digores dengan paku. Tanah di sekitarnya terinjak-injak, lalu jejaknya mengarah ke sungai.", "A 77 mm lens cap with D.P. scratched into it. The soil around it is trampled, then the prints lead to the river."] },
+    "film_camera": { "title": ["Kamera Dimas", "Dimas's camera"], "text": ["Foto terakhir di layarnya: kabut, dan sesuatu yang bulat berkilau di dalam gelap. Di tasnya terselip tiga foto hitam putih bertahun 1979.", "The last frame on the screen: mist, and something round gleaming in the dark. Tucked into the case are three black-and-white photographs dated 1979."] },
+    "ledger": { "title": ["Buku desa Suwung", "Suwung village ledger"], "text": ["'16 Agustus. Kolektor dari kota datang lagi, ditolak lagi. 17 Agustus. Seren taun. Si Jimat tidak ada di altarnya. Hujan belum berhenti. Lereng atas berbunyi.' Halaman berikutnya kosong.", "'16 August. The collector from the city came again, and was refused again. 17 August. The harvest feast. Si Jimat is not on its altar. The rain has not stopped. The upper slope is making a sound.' The next page is blank."] },
+    "tripod": { "title": ["Kaki tiga di Curug", "Tripod at the falls"], "text": ["Kaki tiga Dimas, masih berdiri. Kepalanya diarahkan ke sisi kiri air terjun, bukan ke airnya.", "Dimas's tripod, still standing. The head points to the left of the falls, not at the water."] },
+    "tally": { "title": ["Goresan di tiang", "Marks on a post"], "text": ["Tiang rumah penuh goresan tinggi badan anak-anak. Yang paling atas bertuliskan 'Karta'.", "A house post covered in children's height marks. The highest one says 'Karta'."] },
+    "stumps": { "title": ["Tunggul tua", "Old stumps"], "text": ["Puluhan tunggul besar di lereng atas, dipotong rapi, sudah berlumut. Tanah di bawahnya masih retak.", "Dozens of great stumps on the upper slope, cleanly cut, long since mossed over. The soil below them is still cracked."] }
+  },
+  "lore": {
+    "pamali": { "title": ["Tiga pamali", "The three taboos"], "text": ["Ucapkan punten di tempat keramat (T). Jangan bersiul setelah gelap (G). Jangan mengambil yang bukan milikmu, dan jangan meninggalkan sampah. Melanggar pamali membuat lembah gelisah.", "Say punten at sacred places (T). Never whistle after dark (G). Take nothing that is not yours, and leave no litter. Breaking a taboo makes the valley restless."] },
+    "suwung": { "title": ["Yang diingat Abah Karta", "What Abah Karta remembers"], "text": ["Lereng itu ditebang setahun sebelum longsor. Gong tidak menahan tanah, akar yang menahannya. Tapi gong itu mengingatkan orang untuk menjaga akar.", "The slope was cleared a year before the landslide. A gong does not hold soil, roots do. But the gong reminded people to look after the roots."] },
+    "offering": { "title": ["Sesajen", "Offerings"], "text": ["Kopi, gula aren, dan daun binahong. Racik lewat menu Bangun (B). Genderuwo yang diberi sesajen akan pergi dengan tenang.", "Coffee, palm sugar and a binahong leaf. Make one from the Build menu (B). A genderuwo given an offering leaves in peace."] },
+    "grandfather": { "title": ["Kakek Dimas", "Dimas's grandfather"], "text": ["Foto-foto 1979 itu dibuat kakek Dimas.", "Dimas's grandfather took the 1979 photographs."] },
+    "lake": { "title": ["Danau yang baru", "A young lake"], "text": ["Situ Leungit dulu sawah Suwung. Longsor 1979 membendung sungai dan menenggelamkannya.", "The Lost Lake was once Suwung's rice fields. The 1979 landslide dammed the river and drowned them."] },
+    "guilt": { "title": ["Utang keluarga", "A family debt"], "text": ["Kakek Dimas membawa sang kolektor ke Suwung. Dimas datang untuk menebusnya.", "Dimas's grandfather brought the collector to Suwung. Dimas came to make amends."] }
+  },
+  "stories": [
+    ["Di api unggun: 'Waktu kecil aku tersesat di kebun teh. Yang membawaku pulang anjing tetangga. Besoknya aku tahu anjing itu sudah mati sebulan.'", "By the fire: 'When I was small I got lost in a tea garden. The neighbour's dog led me home. The next day I learned the dog had died a month before.'"],
+    ["Di api unggun: 'Nenekku selalu menyisihkan sesuap nasi di tepi ladang. Katanya, itu pajak untuk yang tidak terlihat.'", "By the fire: 'My grandmother always left a mouthful of rice at the edge of the field. A tax, she said, for those we can't see.'"],
+    ["Di api unggun: 'Kamu tahu kenapa pendaki menyapa siapa saja di jalur? Supaya tahu mana yang menjawab.'", "By the fire: 'Do you know why hikers greet everyone on the trail? So they know which ones answer.'"],
+    ["Di api unggun: 'Suatu hari aku ingin membuat peta tempat-tempat sunyi. Lalu tidak kuberikan kepada siapa pun.'", "By the fire: 'One day I want to make a map of silent places. Then show it to nobody.'"]
+  ],
+  "barks": {
+    "rain": [["Jas hujan. Sekarang.", "Raincoats. Now."], ["Baunya tanah basah. Enak juga.", "Smell that wet earth. Not bad."]],
+    "tired": [["Pelan sedikit. Napas dulu.", "Slow down a little. Catch your breath."]],
+    "hungry": [["Perutku mulai bicara. Masak, yuk?", "My stomach is talking. Shall we cook?"]],
+    "surge": [["Kabutnya naik. Dekat api, cepat.", "The mist is rising. Get to a fire, quick."], ["Jangan jauh-jauh dariku.", "Stay close to me."]],
+    "silence": [["Dengar? Tidak ada suara apa-apa. Itu yang salah.", "Hear that? Nothing at all. That's what's wrong."]],
+    "spirit": [["Jangan lari. Jangan menoleh ke belakang. Eh, atau justru harus menoleh?", "Don't run. Don't look back. Or wait, are we supposed to look back?"], ["Aku tidak lihat apa-apa. Kita tidak lihat apa-apa.", "I didn't see anything. We didn't see anything."]],
+    "leopard": [["Macan. Jangan lari. Hadapi, mundur pelan.", "Leopard. Don't run. Face it and back away."]],
+    "photo": [["Yang itu bagus. Simpan.", "That's a good one. Keep it."]],
+    "summit": [["Lihat itu. Semuanya jadi kecil.", "Look at that. Everything gets small."]],
+    "night": [["Senter. Tekan F.", "Lamp. Press F."]],
+    "meadow": [["Kalau beruntung, ada merak pagi-pagi di sini.", "If we're lucky there'll be peafowl here in the morning."]],
+    "suwung": [["Tidak ada debu di ambang pintunya. Aneh.", "There's no dust on the doorsteps. Strange."]],
+    "camp": [["Aku cari kayu. Kamu dirikan tendanya.", "I'll find wood. You pitch the tent."]],
+    "whistle": [["Jangan bersiul malam-malam!", "Don't whistle at night!"]]
+  },
+  "endings": {
+    "pulang": { "title": ["Pulang", "Home"], "text": [
+        ["Kabut terangkat sebelum heli mendarat. Untuk pertama kali dalam empat puluh tujuh tahun, Suwung kelihatan dari Cikabut.", "The mist lifted before the helicopter landed. For the first time in forty-seven years, Suwung could be seen from Cikabut."],
+        ["Dimas tidak pernah menerbitkan foto gong itu. Ia menerbitkan foto lereng di atasnya, dan setahun kemudian lereng itu ditanami lagi.", "Dimas never published the photograph of the gong. He published one of the slope above it, and a year later that slope was planted again."],
+        ["Abah Karta naik sekali lagi, pelan-pelan, dan mengucapkan punten di gerbang kampungnya sendiri.", "Abah Karta climbed up once more, slowly, and said punten at the gate of his own village."] ] },
+    "harga": { "title": ["Harga Sebuah Foto", "The Price of a Photograph"], "text": [
+        ["Foto Dimas terbit di mana-mana. Pengunjung berdatangan: seratus, lalu seribu. Sampahnya juga.", "Dimas's photograph ran everywhere. Visitors came: a hundred, then a thousand. So did their litter."],
+        ["Gong itu kini di balik kaca, di ruangan berpendingin. Penjaga malam mengaku mendengarnya setiap pukul dua.", "The gong sits behind glass now, in an air-conditioned room. The night guard says it can be heard at two every morning."],
+        ["Kabut di lembah belum pernah pergi sejak itu. Rini berhenti menghitung orang yang hilang.", "The mist has not left the valley since. Rini has stopped counting the missing."] ] },
+    "penjaga": { "title": ["Penjaga Kabut", "Keeper of the Mist"], "text": [
+        ["Kamu memukul gong itu satu kali. Lembah menjawab: owa, katak, angin, lalu gamelan, pelan, seperti orang yang akhirnya boleh pulang.", "You struck the gong once. The valley answered: gibbons, frogs, wind, and then a gamelan, softly, like people who can go home at last."],
+        ["Tidak satu pamali pun kamu langgar. Abah Karta menyerahkan sebuah buku kosong kepadamu. 'Suwung perlu yang menulis lagi.'", "You broke none of the taboos. Abah Karta handed you an empty book. 'Suwung needs someone to write in it again.'"],
+        ["Setiap musim kabut kamu kembali. Orang-orang bertanya apa yang kamu jaga. Kamu bilang: akar.", "Every misty season you return. People ask what it is you guard. You tell them: roots."] ] }
+  }
+}

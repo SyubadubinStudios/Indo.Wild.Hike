@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <StaticWebAssetBasePath>_content/IndoWildHike.Renderer</StaticWebAssetBasePath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);node_modules/**;threejs/**;package*.json;tsconfig.json;build.mjs</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+    <TsInput Include="threejs/**/*.ts;package.json;build.mjs;tsconfig.json" />
+  </ItemGroup>
+  <!-- Bundle TypeScript before static web assets are discovered, only when a source file changed. -->
+  <Target Name="NpmRestore" Inputs="package-lock.json" Outputs="node_modules/.package-lock.json" BeforeTargets="BundleRenderer">
+    <Exec Command="npm ci --no-audit --no-fund" />
+  </Target>
+  <Target Name="BundleRenderer" Inputs="@(TsInput)" Outputs="wwwroot/dist/renderer.js" BeforeTargets="ResolveProjectStaticWebAssets;AssignTargetPaths">
+    <Exec Command="npm run build --silent" />
+    <ItemGroup>
+      <Content Include="wwwroot/dist/**/*" Exclude="@(Content)" />
+      <Content Remove="wwwroot/dist/**/*.map" Condition="'$(Configuration)' == 'Release'" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,7 @@
+@inherits GameComponent
+<section class="loading"><div class="notice-card">
+    <h1>@T("Lembah tidak bisa dimuat", "The valley could not be loaded")</h1>
+    <p>@T("Perbarui driver kartu grafis dan pastikan akselerasi perangkat keras menyala, lalu buka lagi gamenya.", "Update your graphics driver and make sure hardware acceleration is on, then start the game again.")</p>
+    <p class="fine">@Host.Failure</p>
+    <button class="button" @onclick="Host.Quit">@T("Tutup game", "Close the game")</button>
+</div></section>

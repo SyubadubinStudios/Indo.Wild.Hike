@@ -1,0 +1,71 @@
+@inherits GameComponent
+<div class="split">
+    <div>
+        <div class="weigh @(Game.Load > 1 ? "over" : "")"><i style="transform:scaleX(@(Math.Min(1, Game.Load).ToString("0.###", CultureInfo.InvariantCulture)))"></i><span>@($"{Game.Inventory.Weight:0.0}") / @($"{Inventory.Capacity:0}") kg</span></div>
+        @foreach (var group in Items.GroupBy(i => Group(i.Kind)).OrderBy(g => g.Key.Order))
+        {
+            <h3>@group.Key.Name</h3>
+            <ul class="items">
+                @foreach (var item in group)
+                {
+                    <li><button aria-pressed="@(_selected == item.Id ? "true" : "false")" @onclick="() => _selected = item.Id" @ondblclick="() => Use(item)"><span>@T(item.Name)</span><b>@Game.Inventory.Count(item.Id)</b></button></li>
+                }
+            </ul>
+        }
+    </div>
+    <aside>
+        @if (Selected is { } chosen)
+        {
+            <h2>@T(chosen.Name)</h2>
+            <p>@T(chosen.Text)</p>
+            @if (chosen.Effects is { } effects)
+            {
+                <ul class="effects">@foreach (var (effect, amount) in effects) { <li class="@(Good(effect, amount) ? "" : "bad")">@EffectName(effect) @(amount > 0 ? "+" : "−")@Amount(effect, amount)</li> }</ul>
+            }
+            <p class="fine">@($"{chosen.Kg:0.##}") kg</p>
+            <div class="menu-row">
+                @if (Game.CanUse(chosen.Id)) { <button class="button primary" @onclick="() => Use(chosen)">@UseLabel(chosen)</button> }
+                @if (chosen.Kind != ItemKind.Quest) { <button class="button" @onclick="() => Game.Drop(chosen.Id)">@T("Tinggalkan", "Leave behind")</button> }
+            </div>
+            @if (chosen.Id == "trash") { <p class="fine">@T("Bawa turun ke tempat sampah di Cikabut. Meninggalkannya di hutan itu pamali.", "Carry it down to the bins in Cikabut. Leaving it in the forest is taboo.")</p> }
+        }
+        else
+        {
+            <p>@T("Pilih barang untuk melihat kegunaannya. Klik dua kali untuk langsung memakainya.", "Choose an item to see what it does. Double-click to use it straight away.")</p>
+        }
+    </aside>
+</div>
+@code {
+    private string? _selected;
+    private IEnumerable<ItemDefinition> Items => Game.Inventory.Contents.Keys.Select(id => Host.Content.Items[id]).OrderBy(i => T(i.Name));
+    private ItemDefinition? Selected => _selected is { } id && Game.Inventory.Has(id) ? Host.Content.Items[id] : null;
+
+    private (int Order, string Name) Group(ItemKind kind) => kind switch
+    {
+        ItemKind.Quest => (0, T("Penting", "Important")), ItemKind.Food or ItemKind.Drink => (1, T("Makanan dan minuman", "Food and drink")), ItemKind.Medical => (2, T("Obat", "Medicine")),
+        ItemKind.Gear => (3, T("Perlengkapan", "Gear")), ItemKind.Ingredient or ItemKind.Material => (4, T("Bahan", "Materials")), _ => (5, T("Sampah", "Litter")),
+    };
+
+    private async Task Use(ItemDefinition item)
+    {
+        if (!Game.CanUse(item.Id)) return;
+        // Pitching and signalling happen out in the world, so step back to it.
+        if (item.Id is "tent" or "flare" or "offering") await Host.ShowAsync(Overlay.None);
+        Game.Use(item.Id);
+    }
+
+    private string UseLabel(ItemDefinition item) => item switch
+    {
+        { Id: "tent" } => T("Dirikan tenda", "Pitch the tent"), { Id: "flare" } => T("Nyalakan suar", "Light the flare"), { Id: "offering" } => T("Letakkan sesajen", "Leave the offering"),
+        { Kind: ItemKind.Drink } => T("Minum", "Drink"), { Kind: ItemKind.Food } => T("Makan", "Eat"), _ => T("Pakai", "Use"),
+    };
+
+    private string EffectName(string effect) => effect switch
+    {
+        "health" => T("Kesehatan", "Health"), "satiety" => T("Kenyang", "Food"), "hydration" => T("Air", "Water"), "warmth" => T("Hangat", "Warmth"), "spirit" => T("Nyali", "Nerve"),
+        "stamina" => T("Stamina", "Stamina"), "rest" => T("Istirahat", "Rest"), "injury" => T("Cedera", "Injury"), _ => effect,
+    };
+
+    private static bool Good(string effect, float amount) => amount > 0 != (effect == "injury");
+    private static string Amount(string effect, float amount) => (MathF.Abs(amount) * (effect == "injury" ? 100 : 1)).ToString("0", CultureInfo.InvariantCulture);
+}

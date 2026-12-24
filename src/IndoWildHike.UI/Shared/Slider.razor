@@ -1,0 +1,17 @@
+<label class="slider">
+    <span>@Label</span>
+    <input type="range" min="@S(Min)" max="@S(Max)" step="@S(Step)" value="@S(Value)" @oninput="Changed" />
+    <output>@(Text ?? Value.ToString("0.##", CultureInfo.InvariantCulture))</output>
+</label>
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public float Min { get; set; }
+    [Parameter] public float Max { get; set; } = 1;
+    [Parameter] public float Step { get; set; } = 0.05f;
+    [Parameter] public float Value { get; set; }
+    [Parameter] public string? Text { get; set; }
+    [Parameter] public EventCallback<float> ValueChanged { get; set; }
+
+    private static string S(float v) => v.ToString(CultureInfo.InvariantCulture);
+    private Task Changed(ChangeEventArgs e) => ValueChanged.InvokeAsync(float.Parse((string)e.Value!, CultureInfo.InvariantCulture));
+}

@@ -1,0 +1,14 @@
+@inherits GameComponent
+<Options Label="@T("Navigasi", "Navigation")" TValue="Guidance" Value="Value" ValueChanged="ValueChanged"
+         Items="@([(Guidance.Casual, T("Dipandu", "Guided")), (Guidance.Explorer, T("Penjelajah", "Explorer")), (Guidance.Hardcore, T("Peta dan kompas", "Map and compass"))])"
+         Hint="@Hint" />
+@code {
+    [Parameter] public Guidance Value { get; set; }
+    [Parameter] public EventCallback<Guidance> ValueChanged { get; set; }
+    private string Hint => Value switch
+    {
+        Guidance.Casual => T("Tujuan terlihat di kompas lengkap dengan jaraknya.", "Your goal shows on the compass, with the distance."),
+        Guidance.Explorer => T("Tujuan ditandai di peta. Kompas hanya menunjuk arah mata angin.", "Goals are marked on the map. The compass shows bearings only."),
+        _ => T("Peta tidak menunjukkan posisimu. Cocokkan kontur dengan yang kamu lihat.", "The map won't show where you are. Match the contours to what you see."),
+    };
+}

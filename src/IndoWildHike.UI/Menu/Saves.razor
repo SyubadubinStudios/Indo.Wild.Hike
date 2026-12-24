@@ -1,0 +1,46 @@
+@inherits GameComponent
+@if (_saves.Count == 0)
+{
+    <p>@T("Belum ada ekspedisi tersimpan. Game menyimpan sendiri setiap dua menit dan setiap kali kamu bangun tidur.", "No saved expeditions yet. The game saves by itself every two minutes and whenever you wake up.")</p>
+}
+<ul class="saves">
+    @foreach (var save in _saves)
+    {
+        <li>
+            <img src="_content/IndoWildHike.UI/img/portraits/@(save.Character).webp" alt="" />
+            <div>
+                <strong>@(save.Slot == SaveStore.AutoSlot ? T("Simpanan otomatis", "Autosave") : T($"Slot {save.Slot}", $"Slot {save.Slot}"))</strong>
+                <span>@T($"Hari {save.Day}, pukul {Host.Clock(save.Hour)}", $"Day {save.Day}, {Host.Clock(save.Hour)}")@(Place(save))</span>
+                <span class="fine">@T($"{save.PlaySeconds / 60:0} menit bermain", $"{save.PlaySeconds / 60:0} minutes played"), @save.SavedAt.LocalDateTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)</span>
+            </div>
+            @if (_deleting == save.Slot)
+            {
+                <button class="button danger" @onclick="() => Delete(save.Slot)">@T("Hapus selamanya", "Delete forever")</button>
+                <button class="button" @onclick="() => _deleting = null">@T("Batal", "Cancel")</button>
+            }
+            else
+            {
+                <button class="button primary" @onclick="() => Host.LoadAsync(save.Slot)">@T("Muat", "Load")</button>
+                <button class="button" @onclick="() => _deleting = save.Slot">@T("Hapus", "Delete")</button>
+            }
+        </li>
+    }
+</ul>
+@code {
+    private IReadOnlyList<SaveSummary> _saves = [];
+    private string? _deleting;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _saves = Host.Store.List();
+    }
+
+    private string Place(SaveSummary save) => Host.World.Region.Pois.FirstOrDefault(p => p.Id == save.Place) is { } poi ? $", {T(poi.Name)}" : "";
+
+    private void Delete(string slot)
+    {
+        Host.Store.Delete(slot);
+        (_saves, _deleting) = (Host.Store.List(), null);
+    }
+}

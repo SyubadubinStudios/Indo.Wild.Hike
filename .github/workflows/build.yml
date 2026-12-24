@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/IndoWildHike.Renderer/package-lock.json
+
+      - name: Build the game
+        run: dotnet build src/IndoWildHike.Desktop.Photino -c Release
+      - name: Build the Windows app
+        if: runner.os == 'Windows'
+        run: dotnet build src/IndoWildHike.Desktop.WPF -c Release
+      - name: Build the server and tools
+        run: |
+          dotnet build src/IndoWildHike.Server -c Release
+          dotnet build src/IndoWildHike.Tools -c Release
+
+      - name: Check the region and story
+        run: dotnet run --no-build --project src/IndoWildHike.Tools -c Release -- validate lembah-kabut
+      - name: Test C#
+        run: dotnet test --project tests/IndoWildHike.Tests -c Release
+      - name: Test TypeScript
+        working-directory: src/IndoWildHike.Renderer
+        run: |
+          npm run typecheck
+          npm test

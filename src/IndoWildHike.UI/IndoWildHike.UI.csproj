@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+    <ProjectReference Include="../IndoWildHike.Gameplay/IndoWildHike.Gameplay.csproj" />
+    <ProjectReference Include="../IndoWildHike.Networking/IndoWildHike.Networking.csproj" />
+    <ProjectReference Include="../IndoWildHike.Persistence/IndoWildHike.Persistence.csproj" />
+    <ProjectReference Include="../IndoWildHike.Renderer/IndoWildHike.Renderer.csproj" />
+  </ItemGroup>
+</Project>

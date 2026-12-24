@@ -1,0 +1,26 @@
+@inherits GameComponent
+@if (Game.Talking is { } talk)
+{
+    var line = Math.Min(Host.TalkLine, talk.Node.Say.Length - 1);
+    var last = line == talk.Node.Say.Length - 1;
+    <section class="talk" aria-label="@talk.Name">
+        <img src="_content/IndoWildHike.UI/img/portraits/@(talk.Speaker == "companion" ? Game.CompanionId : talk.Speaker).webp" alt="" />
+        <div class="talk-body">
+            <h2>@talk.Name @if (talk.Role is { } role) { <small>@T(role)</small> }</h2>
+            <p class="talk-line" aria-live="polite" @key="(talk.Node.Id, line)">@T(talk.Node.Say[line])</p>
+            @if (last && talk.Choices.Count > 1)
+            {
+                <ol class="choices">
+                    @foreach (var (choice, i) in talk.Choices.Select((c, i) => (c, i)))
+                    {
+                        <li><button @onclick="() => Game.Choose(choice)"><Key>@(i + 1)</Key>@T(choice.Say)</button></li>
+                    }
+                </ol>
+            }
+            else
+            {
+                <button class="talk-next" @onclick="Host.AdvanceTalk"><Key>E</Key>@(last ? talk.Choices.Count == 1 ? T(talk.Choices[0].Say) : T("Selesai", "Done") : T("Lanjut", "Next"))</button>
+            }
+        </div>
+    </section>
+}

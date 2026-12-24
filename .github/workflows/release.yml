@@ -1,0 +1,116 @@
+name: Installers
+
+# Makes the installers for Windows, Linux and macOS, installs each one and lets the game play itself (IWH_SELFTEST).
+# For a tag v* they go into a draft release, which a person reads and publishes.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  package:
+    name: ${{ matrix.rid }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64 }
+          - { os: ubuntu-24.04, rid: linux-x64 }
+          - { os: macos-latest, rid: osx-arm64 }
+          - { os: macos-latest, rid: osx-x64 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet pillow
+
+      - name: Inno Setup
+        if: runner.os == 'Windows'
+        run: '[ -f "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" ] || choco install innosetup --no-progress -y'
+      - name: Package
+        run: python packaging/package.py ${{ matrix.rid }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.rid }}
+          path: artifacts/installers/*
+          if-no-files-found: error
+
+      # A machine without a graphics card draws in software, so these steps ask whether the game lives, not how fast it is.
+      - name: Install and play (Windows)
+        if: runner.os == 'Windows'
+        timeout-minutes: 10
+        shell: pwsh
+        run: |
+          $env:IWH_DATA = "$PWD\look\data"; $env:IWH_SELFTEST = "$PWD\look\win-x64.json"
+          New-Item -ItemType Directory look | Out-Null
+          Start-Process (Get-Item artifacts\installers\*setup.exe) -ArgumentList '/VERYSILENT', '/CURRENTUSER', '/SUPPRESSMSGBOXES' -Wait
+          $game = Start-Process "$env:LOCALAPPDATA\Programs\Indo Wild Hike\IndoWildHike.exe" -PassThru
+          if (-not $game.WaitForExit(420000)) { $game.Kill() }
+      - name: Install and play (Linux)
+        if: runner.os == 'Linux'
+        timeout-minutes: 12
+        run: |
+          mkdir look
+          sudo apt-get update && sudo apt-get install -y xvfb dbus-x11 mesa-utils libgl1-mesa-dri ./artifacts/installers/*.deb
+          export IWH_DATA="$PWD/look/data" IWH_SELFTEST="$PWD/look/linux-x64.json"
+          timeout 420 xvfb-run -a -s "-screen 0 1280x720x24" dbus-run-session indo-wild-hike || true
+      - name: Install and play (macOS)
+        if: runner.os == 'macOS'
+        timeout-minutes: 12
+        run: |
+          mkdir look
+          hdiutil attach artifacts/installers/*.dmg -nobrowse -quiet
+          cp -R "/Volumes/Indo Wild Hike/Indo Wild Hike.app" "$RUNNER_TEMP/"
+          export IWH_DATA="$PWD/look/data" IWH_SELFTEST="$PWD/look/${{ matrix.rid }}.json"
+          "$RUNNER_TEMP/Indo Wild Hike.app/Contents/MacOS/IndoWildHike.Photino" &
+          game=$!
+          for _ in $(seq 84); do kill -0 $game 2>/dev/null || break; sleep 5; done
+          kill $game 2>/dev/null || true
+      - name: Result
+        run: |
+          cat look/*.json
+          grep -q '"ok": true' look/*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-${{ matrix.rid }}
+          path: |
+            look/*.json
+            look/*.jpg
+          if-no-files-found: ignore
+
+  release:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: installers
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" installers/* --draft --title "Indo Wild Hike ${GITHUB_REF_NAME#v}" --notes-file packaging/RELEASE_NOTES.md

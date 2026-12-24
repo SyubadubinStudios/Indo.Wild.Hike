@@ -1,0 +1,19 @@
+@inherits GameComponent
+@if (Game.Fishing is { } fishing)
+{
+    <section class="minigame">
+        <p>@(fishing.Phase switch
+           {
+               FishingPhase.Waiting => T("Tunggu pelampung bergerak.", "Wait for the float to move."),
+               FishingPhase.Bite => T("Sekarang! Tahan klik.", "Now! Hold the mouse button."),
+               _ => T("Tahan untuk menggulung. Lepas sebelum tali putus.", "Hold to reel. Let go before the line snaps."),
+           })</p>
+        @if (fishing.Phase == FishingPhase.Reeling)
+        {
+            <div class="meter tension"><i style="transform:scaleX(@S(fishing.Tension))"></i><span>@T("Tegangan tali", "Line tension")</span></div>
+            <div class="meter"><i style="transform:scaleX(@S(fishing.Progress))"></i><span>@T("Ikan mendekat", "Fish coming in")</span></div>
+        }
+        <p class="fine"><Key>R</Key>@T("Berhenti memancing", "Stop fishing")</p>
+    </section>
+}
+@code { private static string S(float v) => v.ToString("0.###", CultureInfo.InvariantCulture); }

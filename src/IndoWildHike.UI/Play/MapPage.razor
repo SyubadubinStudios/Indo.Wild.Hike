@@ -1,0 +1,69 @@
+@inherits GameComponent
+@{ var region = Host.World.Region; }
+<div class="map-layout">
+    <div class="map @(_near ? "near" : "")" style="@Origin">
+        <div class="map-sheet">
+            <canvas @ref="_canvas" width="900" height="900"></canvas>
+            <svg viewBox="@S(-region.Size / 2) @S(-region.Size / 2) @S(region.Size) @S(region.Size)">
+                @foreach (var trail in region.Trails.Where(t => !t.Hidden || Game.State.Facts.Contains($"trail.{t.Id}")))
+                {
+                    <polyline class="@(trail.Hidden ? "trail found" : "trail")" points="@string.Join(' ', TerrainBaker.DensifyTrail(trail).Where((_, i) => i % 3 == 0).Select(p => $"{S(p.X)},{S(p.Z)}"))" />
+                }
+                @if (Game.State.Rules.Guidance != Guidance.Hardcore && Game.Current?.Target is { } goal)
+                {
+                    <circle class="map-goal" cx="@S(goal.X)" cy="@S(goal.Z)" r="@(_near ? 12 : 26)" />
+                }
+                @if (Game.State.Rules.Guidance != Guidance.Hardcore)
+                {
+                    <path class="map-you" d="M0-22 13 16 0 8-13 16Z" transform="translate(@S(Game.Position.X) @S(Game.Position.Z)) rotate(@S(180 - Game.Report.Yaw * 180 / MathF.PI)) scale(@(_near ? "0.5" : "1.1"))" />
+                    @foreach (var hiker in Game.Remotes)
+                    {
+                        <circle class="map-friend" cx="@S(hiker.Position.X)" cy="@S(hiker.Position.Z)" r="11"><title>@hiker.Name</title></circle>
+                    }
+                }
+            </svg>
+            @foreach (var poi in Shown)
+            {
+                <span class="poi @(poi.Camp ? "camp" : "") @(Crowded(poi) ? "left" : "")" style="left:@Percent(poi.X);top:@Percent(poi.Z)"><Icon Name="@(poi.Camp ? "tent" : Icons.ForPlace(poi.Kind))" />@T(poi.Name)</span>
+            }
+        </div>
+    </div>
+    <aside>
+        <h2>@T(region.Name)</h2>
+        <p>@T("Garis kontur setiap 20 meter. Makin pucat, makin tinggi.", "Contour lines every 20 metres. The paler, the higher.")</p>
+        <ul class="legend">
+            <li><i class="l-trail"></i>@T("Jalur", "Trail")</li><li><i class="l-found"></i>@T("Jalur lama yang kamu temukan", "Old trail you discovered")</li>
+            <li><Icon Name="tent" />@T("Area kemah yang diizinkan", "Permitted camp")</li>
+        </ul>
+        @if (Game.Current is { } current)
+        {
+            <p class="entry">@T(current.Stage.Goal)</p>
+        }
+        @if (Game.State.Rules.Guidance == Guidance.Hardcore)
+        {
+            <p class="fine">@T("Posisimu tidak ditampilkan. Cocokkan kontur, sungai, dan kompas.", "Your position isn't shown. Match contours, river and compass.")</p>
+        }
+        else
+        {
+            <button class="button" @onclick="() => _near = !_near">@(_near ? T("Lihat seluruh lembah", "Show the whole valley") : T("Dekatkan ke posisiku", "Zoom to where I am"))</button>
+        }
+        <p class="fine">@($"{Game.State.Walked / 1000:0.0}") km @T("ditempuh", "walked")</p>
+    </aside>
+</div>
+@code {
+    private ElementReference _canvas;
+    private bool _near;
+
+    // Places you have not seen are only on the map if they are common knowledge in the village.
+    private IEnumerable<Poi> Shown => Host.World.Region.Pois.Where(p => p.Id != "far-bank" && (Game.State.Facts.Contains($"reach.{p.Id}") || p.Kind is not ("ruins" or "cave" or "shrine")));
+    // A label runs to the right of its mark, unless another place is there.
+    private bool Crowded(Poi p) => Shown.Any(o => o.Id != p.Id && o.X > p.X && o.X - p.X < 430 && MathF.Abs(o.Z - p.Z) < 45);
+    private string Origin => FormattableString.Invariant($"--x:{Game.Position.X / Host.World.Region.Size + 0.5f:0.####};--y:{Game.Position.Z / Host.World.Region.Size + 0.5f:0.####}");
+    private string Percent(float v) => S((v / Host.World.Region.Size + 0.5f) * 100) + "%";
+    private static string S(float v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await Host.DrawMapAsync(_canvas);
+    }
+}

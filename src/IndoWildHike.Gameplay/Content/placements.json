@@ -1,0 +1,18 @@
+[
+  { "id": "lenscap", "kind": "clue", "model": "lenscap", "x": -441, "z": 341.5, "yaw": 20, "item": "lenscap", "fact": "found.lenscap", "when": ["karta.leave"] },
+  { "id": "film_camera", "kind": "clue", "model": "camera", "x": 160, "z": 123.5, "yaw": 140, "item": "film_camera", "fact": "found.camera", "when": ["night.gamelan"] },
+  { "id": "tripod", "kind": "clue", "x": 220, "z": -355, "yaw": 0, "height": 1.2, "fact": "found.tripod" },
+  { "id": "ledger", "kind": "clue", "model": "ledger", "x": 479, "z": -516, "yaw": 30, "item": "ledger", "fact": "found.ledger", "when": ["echo.3"] },
+  { "id": "tally", "kind": "clue", "x": 450, "z": -494, "yaw": 0, "height": 1.3, "fact": "found.tally" },
+  { "id": "stumps", "kind": "clue", "model": "log", "x": 560, "z": -548, "yaw": 70, "height": 0.4, "fact": "found.stumps" },
+  { "id": "altar", "kind": "altar", "x": 480, "z": -498, "yaw": 0, "height": 1.5 },
+  { "id": "banyan-shrine", "kind": "shrine", "model": "shrine", "x": 205, "z": -604, "yaw": -30, "height": 1.2 },
+  { "id": "bridge", "kind": "bridge", "x": -193, "z": 367.5, "yaw": 0, "height": 0.8 },
+  { "id": "bench-village", "kind": "bench", "x": -626, "z": 690, "yaw": 20, "height": 0.5 },
+  { "id": "bench-post", "kind": "bench", "x": -514, "z": 603, "yaw": -30, "height": 0.5 },
+  { "id": "bench-lake", "kind": "bench", "x": 197, "z": 156, "yaw": -120, "height": 0.5 },
+  { "id": "bench-research", "kind": "bench", "x": -101, "z": -45, "yaw": -30, "height": 0.5 },
+  { "id": "bamboo-1", "kind": "gather", "model": "bamboopile", "x": -458, "z": 341, "yaw": 40, "item": "bamboo", "count": 2, "uses": 1 },
+  { "id": "bamboo-2", "kind": "gather", "model": "bamboopile", "x": -437, "z": 362, "yaw": 110, "item": "bamboo", "count": 2, "uses": 1 },
+  { "id": "bamboo-3", "kind": "gather", "model": "bamboopile", "x": -462, "z": 366, "yaw": 10, "item": "bamboo", "count": 2, "uses": 1 }
+]

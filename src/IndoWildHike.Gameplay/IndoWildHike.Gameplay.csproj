@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../IndoWildHike.AI/IndoWildHike.AI.csproj" />
+    <ProjectReference Include="../IndoWildHike.Physics/IndoWildHike.Physics.csproj" />
+    <EmbeddedResource Include="Content/*.json" LogicalName="content/%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="IndoWildHike.Tests" />
+  </ItemGroup>
+</Project>

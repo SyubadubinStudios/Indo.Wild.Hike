@@ -1,0 +1,30 @@
+@inherits GameComponent
+@if (Host.Overlay is Overlay.None or Overlay.Cooking && Game.Talking is null && !Host.HudHidden)
+{
+    <Hud />
+}
+@if (Game.Talking is not null)
+{
+    <Talk />
+}
+@if (Game.Fishing is not null)
+{
+    <Fishing />
+}
+@switch (Host.Overlay)
+{
+    case Overlay.Photo: <PhotoMode />; break;
+    case Overlay.Cooking: <CookingPot />; break;
+    case Overlay.Pause: <PauseMenu />; break;
+    case Overlay.Settings:
+        <section class="sheet over"><header><button class="back" @onclick="() => Host.ShowAsync(Overlay.Pause)">@T("Kembali", "Back")</button><h2>@T("Pengaturan", "Settings")</h2></header><div class="sheet-body"><SettingsForm /></div></section>
+        break;
+    case Overlay.Ending: <EndingScreen />; break;
+    case Overlay.Credits: <Credits OnClose="() => Host.ShowAsync(Overlay.Ending)" />; break;
+    case Overlay.Pack or Overlay.Journal or Overlay.Map or Overlay.Camp or Overlay.Skills: <Book />; break;
+}
+<Subtitles />
+@if (Game.Activity == Activity.Sleeping)
+{
+    <div class="sleeping" aria-live="polite">@Host.Clock(Game.Weather.Hour)</div>
+}

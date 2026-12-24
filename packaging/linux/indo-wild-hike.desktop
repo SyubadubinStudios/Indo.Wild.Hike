@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Indo Wild Hike
+Comment=Hiking, survival and mystery in the mountains of West Java
+Comment[id]=Mendaki, bertahan hidup, dan memecahkan misteri di pegunungan Jawa Barat
+Exec=indo-wild-hike
+Icon=indo-wild-hike
+Categories=Game;AdventureGame;
+Terminal=false

@@ -1,0 +1,7 @@
+* text=auto
+# Scripts have to keep Unix line endings to run
+*.sh text eol=lf
+*.desktop text eol=lf
+*.iwh binary
+*.bin binary
+*.glb binary

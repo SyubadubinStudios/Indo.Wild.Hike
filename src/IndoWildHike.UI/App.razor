@@ -1,0 +1,27 @@
+@inherits GameComponent
+
+<div class="world" @ref="_canvas"></div>
+<main class="ui stage-@Host.Stage.ToString().ToLowerInvariant()" lang="@T("id", "en")" style="zoom:@Host.Settings.TextScale.ToString(CultureInfo.InvariantCulture)">
+    @switch (Host.Stage)
+    {
+        case Stage.Loading: <Loading />; break;
+        case Stage.Failed: <Failed />; break;
+        case Stage.Menu: <MainMenu />; break;
+        case Stage.Playing when Host.Session is not null: <PlayScreen />; break;
+    }
+</main>
+
+@code {
+    private ElementReference _canvas;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        Host.Dispatch = InvokeAsync;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await Host.InitializeAsync(_canvas);
+    }
+}

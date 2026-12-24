@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>IndoWildHike.Desktop.Photino</RootNamespace>
+    <AssemblyName>IndoWildHike.Photino</AssemblyName>
+    <ApplicationIcon>../IndoWildHike.Desktop.WPF/app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../IndoWildHike.Desktop.WPF/app.ico" Link="app.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Photino.Blazor" />
+    <ProjectReference Include="../IndoWildHike.UI/IndoWildHike.UI.csproj" />
+  </ItemGroup>
+</Project>

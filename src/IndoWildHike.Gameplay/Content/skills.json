@@ -1,0 +1,8 @@
+[
+  { "id": "endurance", "name": { "id": "Daya tahan", "en": "Endurance" }, "text": { "id": "Stamina terkuras lebih lambat saat menanjak dan berlari.", "en": "Climbing hills and running cost less stamina." } },
+  { "id": "surefoot", "name": { "id": "Langkah mantap", "en": "Sure-footed" }, "text": { "id": "Lebih cepat di tanah licin, jarang terpeleset, memanjat lebih hemat tenaga.", "en": "Faster on slick ground, fewer slips, cheaper climbing." } },
+  { "id": "bushcraft", "name": { "id": "Ilmu rimba", "en": "Bushcraft" }, "text": { "id": "Peluang memungut bahan ganda dan api lebih awet.", "en": "A chance to gather double, and fires last longer." } },
+  { "id": "cooking", "name": { "id": "Dapur api", "en": "Camp cooking" }, "text": { "id": "Zona matang lebih lebar dan masakan lebih mengenyangkan.", "en": "A wider perfect zone and more filling meals." } },
+  { "id": "photography", "name": { "id": "Mata lensa", "en": "Eye for a photo" }, "text": { "id": "Skor foto lebih tinggi, dan satwa lebih sulit mendengar langkahmu.", "en": "Higher photo scores, and animals find it harder to hear you." } },
+  { "id": "spirit", "name": { "id": "Batin tenang", "en": "Steady heart" }, "text": { "id": "Gelap dan kabut lebih lambat menggerus keberanianmu.", "en": "Darkness and mist wear your courage down more slowly." } }
+]

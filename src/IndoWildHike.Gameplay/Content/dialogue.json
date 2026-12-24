@@ -1,0 +1,157 @@
+{
+  "rini": [
+    { "id": "brief", "start": true, "when": ["!rini.brief"], "say": [
+        ["Kamu relawan yang dari kota itu? Syukurlah. Aku Rini, jagawana di sini.", "You are the volunteer from the city? Thank goodness. I'm Rini, the ranger here."],
+        ["Dimas Prasetya, fotografer. Tiga hari lalu ia masuk lewat hutan bambu. Izinnya cuma satu malam.", "Dimas Prasetya, a photographer. Three days ago he went in through the bamboo forest. His permit was for one night."] ],
+      "choices": [
+        { "say": ["Kenapa belum ada tim SAR yang naik?", "Why hasn't a rescue team gone up?"], "to": "sar" },
+        { "say": ["Apa yang ia cari di sana?", "What was he looking for?"], "to": "why" },
+        { "say": ["Aku siap berangkat.", "I'm ready to go."], "to": "go" } ] },
+    { "id": "sar", "say": [["Ada, Bang Togar di Jembatan Tua. Tapi jembatannya putus dan kabutnya aneh: baling-baling heli tidak bisa menembus. Yang bisa masuk cuma orang berjalan kaki.", "There is: Bang Togar, at the Old Bridge. But the bridge is out and the mist is strange. The helicopter can't get through it. Only people on foot can."]],
+      "choices": [ { "say": ["Apa yang Dimas cari?", "What was Dimas looking for?"], "to": "why" }, { "say": ["Baik. Aku berangkat.", "All right. I'll go."], "to": "go" } ] },
+    { "id": "why", "say": [["Ia menunjukkan foto-foto lama kepadaku. Tahun 1979, sebuah kampung di balik air terjun. Aku sudah sebelas tahun di sini. Tidak ada kampung di balik air terjun.", "He showed me some old photographs. 1979, a village behind the waterfall. I've been here eleven years. There is no village behind the waterfall."]],
+      "choices": [ { "say": ["Aku akan menemukannya.", "I'll find him."], "to": "go" } ] },
+    { "id": "go", "say": [
+        ["Tekan J untuk jurnal dan M untuk peta. Berkemah hanya di tempat yang ada tanda tenda. Api di luar itu dilarang, hutan ini kering di dalam.", "Press J for your journal and M for the map. Camp only where the map shows a tent. No fires anywhere else: this forest is dry inside."],
+        ["Dan sebelum masuk, temui Abah Karta di kampung. Bukan aturan taman nasional. Aturan yang lebih tua.", "And before you go in, see Abah Karta in the village. It isn't a park rule. It's an older one."] ],
+      "do": ["fact:rini.brief", "trust:10"] },
+    { "id": "after", "start": true, "when": ["dimas.found", "!home"], "say": [["Dimas hidup? Di mana? Radio kalian putus-putus. Bawa dia ke tempat terbuka, nyalakan suar kalau kabutnya menipis.", "Dimas is alive? Where? Your radio keeps cutting out. Get him somewhere open and light the flare when the mist thins."]] },
+    { "id": "gong", "start": true, "when": ["gong.kept", "!rini.gong"], "say": [["Itu... gong Suwung? Barang bukti pencurian empat puluh tujuh tahun lalu. Kalau dibawa turun, itu harus masuk museum, bukan masuk koran.", "Is that... the Suwung gong? Evidence from a forty-seven-year-old theft. If it comes down, it goes to the museum, not the newspapers."]], "do": ["fact:rini.gong"] },
+    { "id": "idle", "start": true, "say": [["Cuaca di atas berubah cepat. Kalau burung mendadak diam, cari api atau cari jalan pulang.", "The weather up there turns fast. If the birds suddenly go quiet, find a fire or find your way home."]],
+      "choices": [
+        { "say": ["Ceritakan soal macan tutul.", "Tell me about the leopard."], "to": "leopard" },
+        { "say": ["Ada yang bisa kubantu?", "Anything I can help with?"], "when": ["!quest:sampah", "!done:sampah"], "to": "asep" },
+        { "say": ["Sampai nanti.", "See you."] } ] },
+    { "id": "leopard", "say": [["Ada satu betina dengan wilayah dari padang sampai air terjun. Jangan pernah lari. Tatap, mundur pelan, nyalakan senter. Ia lebih takut padamu daripada kelihatannya.", "One female, ranging from the meadow to the falls. Never run. Look at her, back away slowly, lamp on. She is more afraid of you than she lets on."]] },
+    { "id": "asep", "say": [["Asep di jalur hutan bambu sedang kewalahan soal sampah pendaki. Dia terlalu sopan untuk minta tolong.", "Asep, on the bamboo trail, is losing the fight against hikers' litter. He's too polite to ask for help."]] }
+  ],
+  "karta": [
+    { "id": "leave", "start": true, "when": ["rini.brief", "!karta.leave"], "say": [
+        ["Duduk dulu, Jang, Neng. Orang yang terburu-buru biasanya tersesat sebelum berangkat.", "Sit first, child. People in a hurry are usually lost before they leave."],
+        ["Leluhur kami punya tiga pamali untuk lembah itu. Dengarkan baik-baik.", "Our ancestors left three taboos for that valley. Listen well."] ],
+      "choices": [ { "say": ["Aku mendengarkan, Abah.", "I'm listening, Abah."], "to": "three", "do": ["trust:5"] }, { "say": ["Itu cuma takhayul, kan?", "That's just superstition, isn't it?"], "to": "doubt" } ] },
+    { "id": "doubt", "say": [["Mungkin. Pamali jangan mengambil dari tempat keramat membuat mata airnya tetap utuh. Pamali jangan bersiul malam hari membuat orang tetap mendengar macan. Takhayul yang berguna, ya?", "Perhaps. 'Take nothing from a sacred place' kept the springs whole. 'Never whistle at night' kept people listening for leopards. Useful superstition, no?"]], "choices": [ { "say": ["Aku mengerti. Apa saja?", "I see. What are they?"], "to": "three" } ] },
+    { "id": "three", "say": [
+        ["Satu: di beringin tua dan di Suwung, ucapkan punten sebelum melangkah masuk. Tekan T.", "One: at the old banyan and at Suwung, say punten, excuse me, before you step in. Press T."],
+        ["Dua: jangan bersiul setelah matahari terbenam. Tiga: jangan mengambil yang bukan milikmu, dan jangan meninggalkan yang memang milikmu. Sampah, misalnya.", "Two: never whistle after sunset. Three: take nothing that is not yours, and leave nothing that is. Litter, for one."],
+        ["Lembah itu mengingat. Kalau kamu sopan, ia hanya akan memperhatikanmu.", "The valley remembers. If you are polite, it will only watch."] ],
+      "do": ["fact:karta.leave", "trust:10", "journal:pamali"] },
+    { "id": "ledger", "start": true, "when": ["found.ledger", "!karta.truth"], "say": [
+        ["Buku itu. Abah kira sudah ikut terkubur.", "That book. I thought it was buried with the rest."],
+        ["Abah lahir di Suwung. Malam seren taun itu Abah dua puluh tahun. Seorang kolektor menawar gong, kami menolak, dan paginya gong itu tidak ada. Lalu hujan turun tiga hari.", "I was born in Suwung. I was twenty on the night of that feast. A collector made an offer for the gong, we refused, and by morning it was gone. Then it rained for three days."] ],
+      "choices": [ { "say": ["Abah menyalahkan pencurinya?", "Do you blame the thief?"], "to": "truth" } ] },
+    { "id": "truth", "say": [["Setahun sebelumnya kami menebang lereng atas untuk ladang. Gong tidak menahan tanah. Akar yang menahan tanah. Tapi gong itu mengingatkan kami untuk menjaga akarnya.", "The year before, we had cleared the upper slope for fields. A gong does not hold up soil. Roots do. But the gong reminded us to look after the roots."]], "do": ["fact:karta.truth", "trust:20", "journal:suwung"] },
+    { "id": "idle", "start": true, "when": ["karta.leave"], "say": [["Kabut itu napas lembah. Kalau ia menarik napas panjang, berdirilah dekat api.", "The mist is the valley breathing. When it takes a long breath, stand near a fire."]],
+      "choices": [
+        { "say": ["Bagaimana kalau bertemu genderuwo?", "What if I meet a genderuwo?"], "to": "genderuwo" },
+        { "say": ["Terima kasih, Abah.", "Thank you, Abah."] } ] },
+    { "id": "genderuwo", "say": [["Jangan melawan dan jangan sombong. Ia penghuni lama, kita tamu. Diam, rendahkan badan. Atau beri sesajen: kopi pahit, gula, daun. Ceu Imas punya bahannya.", "Do not fight and do not boast. It lives there; we visit. Be still, stay low. Or give an offering: bitter coffee, sugar, a leaf. Ceu Imas has what you need."]], "do": ["journal:offering"] },
+    { "id": "wait", "start": true, "say": [["Sampurasun. Temui Rini dulu di pos atas. Setelah itu, kita bicara.", "Sampurasun, welcome. See Rini at the post first. Then we will talk."]] }
+  ],
+  "imas": [
+    { "id": "supplies", "start": true, "when": ["rini.brief", "!imas.supplies"], "say": [
+        ["Mau naik cari Dimas? Aduh, anak itu masih utang dua kopi sama saya.", "Going up to look for Dimas? Goodness, that boy still owes me for two coffees."],
+        ["Nih, bekal. Jangan dibayar. Bayarnya pulang dengan selamat, dan bungkusnya dibawa turun.", "Here, supplies. Don't pay me. Pay me by coming home safe, and bring the wrappers down."] ],
+      "choices": [
+        { "say": ["Tolong yang lengkap, Ceu.", "The full set, please, Ceu."], "do": ["give:rice:2", "give:salted_fish:2", "give:chili:3", "give:noodles:2", "give:ginger:2", "give:sugar:3", "give:coffee:3", "give:water_clean:2", "give:raincoat:1", "fact:imas.supplies"], "to": "advice" },
+        { "say": ["Yang ringan saja, aku mau cepat.", "Something light, I want to move fast."], "do": ["give:noodles:3", "give:banana:3", "give:coffee:1", "give:sugar:1", "give:water_clean:1", "give:raincoat:1", "fact:imas.supplies"], "to": "advice" } ] },
+    { "id": "advice", "say": [["Kalau dapat jamur supa liwet, bawa ke sini, ya. Saya tukar dengan beras dan ikan.", "If you find any liwet mushrooms, bring them here. I'll trade you rice and fish."]], "do": ["quest:dapur"] },
+    { "id": "mushrooms", "start": true, "when": ["item:mushroom:5", "!imas.mushrooms"], "say": [["Wah, supa liwet! Setahun sekali belum tentu dapat sebanyak ini.", "Oh, liwet mushrooms! Some years I never see this many."]],
+      "choices": [ { "say": ["Buat Ceu Imas semuanya.", "They're all for you, Ceu."], "do": ["take:mushroom:5", "give:rice:2", "give:salted_fish:2", "give:chili:2", "give:liwet:1", "fact:imas.mushrooms", "trust:15"] }, { "say": ["Nanti dulu.", "Not yet."] } ] },
+    { "id": "idle", "start": true, "when": ["imas.supplies"], "say": [["Kurang apa? Barter saja, Ceu tidak punya kembalian.", "What are you short of? Let's barter, I never have change."]],
+      "choices": [
+        { "say": ["Tukar 2 jamur dengan kopi, gula, dan jahe.", "Trade 2 mushrooms for coffee, sugar and ginger."], "when": ["item:mushroom:2"], "do": ["take:mushroom:2", "give:coffee:1", "give:sugar:1", "give:ginger:1"], "to": "idle" },
+        { "say": ["Tukar 1 ikan nila dengan 2 mi dan cabai.", "Trade 1 tilapia for 2 noodles and chilli."], "when": ["item:fish:1"], "do": ["take:fish:1", "give:noodles:2", "give:chili:1"], "to": "idle" },
+        { "say": ["Tukar 3 daun binahong dengan perban.", "Trade 3 binahong leaves for a bandage."], "when": ["item:herb:3"], "do": ["take:herb:3", "give:bandage:1"], "to": "idle" },
+        { "say": ["Dimas orangnya bagaimana?", "What is Dimas like?"], "to": "dimas" },
+        { "say": ["Cukup, Ceu. Hatur nuhun.", "That's all, Ceu. Hatur nuhun, thank you."] } ] },
+    { "id": "dimas", "say": [["Ramah, tapi matanya selalu di belakang kamera. Terakhir di sini ia bilang, 'Ceu, kakek saya yang memotret kampung itu.'", "Friendly, but always with his eye behind the camera. Last time he was here he said, 'Ceu, it was my grandfather who photographed that village.'"]], "do": ["fact:clue.grandfather", "journal:grandfather"] },
+    { "id": "wait", "start": true, "say": [["Mangga, mampir. Kopi baru matang. Kalau mau naik, lapor dulu ke Neng Rini di pos.", "Come in, come in. The coffee's fresh. If you're heading up, check in with Rini at the post first."]] }
+  ],
+  "dadang": [
+    { "id": "crate", "start": true, "when": ["rini.brief", "!quest:peti", "!done:peti"], "say": [["Dua puluh tahun jadi porter, baru sekarang lutut minta pensiun duluan. Peti alat Bu Laras masih di sini.", "Twenty years a porter, and now my knee wants to retire before I do. Dr. Laras's crate is still sitting here."]],
+      "choices": [ { "say": ["Biar aku yang antar.", "I'll take it."], "do": ["quest:peti", "give:crate:1", "trust:15"], "to": "tips" }, { "say": ["Maaf, bebanku sudah penuh.", "Sorry, my load is full already."] } ] },
+    { "id": "tips", "say": [["Beban berat di punggung atas, dekat badan. Kalau lewat kapasitas, langkahmu pendek dan napasmu cepat habis. Istirahat itu bukan kalah.", "Heavy things high on the back, close to the body. Go over your limit and your steps shorten and your breath runs out. Resting is not losing."]] },
+    { "id": "done", "start": true, "when": ["laras.crate", "!dadang.thanks"], "say": [["Sudah sampai? Ini, tapal buatan istri saya. Manjur buat apa saja kecuali patah hati.", "It got there? Here, my wife's poultices. Good for everything except heartbreak."]], "do": ["give:poultice:2", "fact:dadang.thanks", "trust:10"] },
+    { "id": "idle", "start": true, "say": [["Kalau capek, cari bangku atau kemah dan duduk. Kaki yang istirahat sebentar sampai lebih cepat daripada kaki yang dipaksa.", "When you're tired, find a bench or a camp and sit. Rested feet get there sooner than stubborn ones."]] }
+  ],
+  "suhro": [
+    { "id": "bridge", "start": true, "when": ["!quest:jembatan", "!done:jembatan"], "say": [["Jembatan Tua itu kakek saya yang buat. Tanpa paku satu pun. Sekarang tengahnya hanyut.", "My grandfather built the Old Bridge. Not a single nail in it. Now the middle has washed away."]],
+      "choices": [ { "say": ["Ajari aku memperbaikinya.", "Teach me to mend it."], "do": ["quest:jembatan", "give:twine:2", "trust:10"], "to": "how" }, { "say": ["Bisa menyeberang tanpa jembatan?", "Can I cross without it?"], "to": "ford" } ] },
+    { "id": "how", "say": [["Empat batang yang sudah tua, warnanya kekuningan. Potong di atas ruas. Rumpun yang ditebang dengan benar akan tumbuh lagi tahun depan.", "Four old poles, the yellowish ones. Cut just above the joint. A clump cut properly grows back next year."]] },
+    { "id": "ford", "say": [["Bisa, di hilir airnya sepinggang. Dingin, deras, dan bajumu basah sampai malam. Pilihanmu.", "You can. Downstream it's waist deep. Cold, fast, and you'll be wet until nightfall. Your choice."]], "choices": [ { "say": ["Kalau begitu, ajari aku memperbaikinya.", "Then teach me to mend it."], "do": ["quest:jembatan", "give:twine:2", "trust:10"], "to": "how" }, { "say": ["Aku pikirkan dulu.", "Let me think about it."] } ] },
+    { "id": "fixed", "start": true, "when": ["bridge.fixed", "!suhro.thanks"], "say": [["Saya dengar ada orang lewat jembatan lagi. Kakek pasti senang. Ini joran, bambunya dari rumpun yang sama.", "I hear people are crossing again. Grandfather would be glad. Here, a fishing rod, from the same clump of bamboo."]], "do": ["give:rod:1", "fact:suhro.thanks", "trust:15"] },
+    { "id": "idle", "start": true, "say": [["Bambu itu sabar. Tiga tahun diam di bawah tanah, lalu tumbuh semeter sehari.", "Bamboo is patient. Three years quiet under the ground, then a metre a day."]] }
+  ],
+  "asep": [
+    { "id": "trash", "start": true, "when": ["!quest:sampah", "!done:sampah"], "say": [["Pagi! Hati-hati, licin. Eh, itu yang kelihatan seperti bunga di semak... plastik. Lagi.", "Morning! Careful, it's slick. See that thing in the bush that looks like a flower? Plastic. Again."]],
+      "choices": [ { "say": ["Aku bantu pungut di jalan.", "I'll pick some up on the way."], "do": ["quest:sampah", "trust:10"], "to": "thanks" }, { "say": ["Kamu lihat Dimas?", "Did you see Dimas?"], "to": "dimas" } ] },
+    { "id": "thanks", "say": [["Serius? Biasanya orang cuma bilang 'semangat, Kang'. Enam saja sudah sangat membantu.", "Really? Usually people just say 'keep it up'. Even six would be a great help."]] },
+    { "id": "dimas", "say": [["Lihat. Ia tanya jalan ke 'tempat orang bermain gamelan'. Saya pikir bercanda.", "I did. He asked me the way to 'the place where they play the gamelan'. I thought he was joking."]], "do": ["fact:clue.gamelan"], "choices": [ { "say": ["Terima kasih. Soal sampah, aku bantu.", "Thanks. And I'll help with the litter."], "do": ["quest:sampah", "trust:10"], "to": "thanks" }, { "say": ["Hati-hati di sini.", "Take care out here."] } ] },
+    { "id": "hand", "start": true, "when": ["item:trash:6", "!asep.trash"], "say": [["Sebanyak itu? Gunung ini berutang padamu. Ini herbal dari ibu saya, dan satu rahasia: jongkok dekat semak saat kabut tebal. Yang lewat tidak akan melihatmu.", "That many? This mountain owes you one. Here are some herbs from my mother, and a secret: crouch by the bushes when the mist is thick. Whatever is passing won't see you."]], "do": ["take:trash:6", "give:herb:4", "give:banana:2", "fact:asep.trash", "trust:20", "pamali:calm"] },
+    { "id": "idle", "start": true, "say": [["Jalur ke jembatan lurus saja, ikuti bekas roda. Kalau bambunya berderit, itu angin. Biasanya.", "The trail to the bridge is straight on, follow the ruts. If the bamboo creaks, that's the wind. Usually."]] }
+  ],
+  "togar": [
+    { "id": "meet", "start": true, "when": ["!togar.flare"], "say": [
+        ["Togar, SAR. Tali kami tidak sampai, sungainya terlalu lebar sejak tengahnya hanyut.", "Togar, search and rescue. Our line won't reach. The river's too wide since the middle washed out."],
+        ["Kalau kau dapat menyeberang dan menemukan Dimas, jangan pikul dia sendirian. Nyalakan suar ini di tempat terbuka.", "If you get across and find Dimas, don't try to carry him alone. Light this flare somewhere open."] ], "do": ["give:flare:1", "give:bandage:2", "fact:togar.flare", "trust:10"],
+      "choices": [ { "say": ["Bagaimana caraku menyeberang?", "How do I get across?"], "when": ["!bridge.fixed"], "to": "cross" }, { "say": ["Siap, Bang.", "Understood, Bang."] } ] },
+    { "id": "cross", "say": [["Dua cara. Tambal jembatan: empat bambu, dua tali. Atau menyeberang di hilir, airnya sepinggang. Kalau arusnya menarik, jangan dilawan, berenang miring.", "Two ways. Patch the bridge: four poles, two ropes. Or ford downstream, waist deep. If the current takes you, don't fight it. Swim at an angle."]] },
+    { "id": "found", "start": true, "when": ["dimas.found", "!home"], "say": [["Kau temukan dia! Suar di tempat terbuka, kami yang urus sisanya.", "You found him! Flare in the open, and we'll do the rest."]] },
+    { "id": "idle", "start": true, "say": [["Radio kami menangkap suara gong tadi malam. Jangan tanya aku.", "Our radio picked up a gong last night. Don't ask me."]] }
+  ],
+  "laras": [
+    { "id": "crate", "start": true, "when": ["item:crate:1"], "say": [["Petinya! Perekam suara baru saya. Kang Dadang tidak apa-apa? Terima kasih, sungguh.", "The crate! My new sound recorders. Is Kang Dadang all right? Thank you, truly."]], "do": ["take:crate:1", "give:soup:1", "give:bandage:1", "fact:laras.crate", "trust:20"] },
+    { "id": "photo", "start": true, "when": ["photo60.owa", "quest:owa", "!laras.photo"], "say": [["Lihat, ada bayi di perutnya! Itu kelahiran pertama yang tercatat tahun ini. Fotomu masuk laporan.", "Look, there's an infant on her belly! That's the first recorded birth this year. Your photo is going in the report."]], "do": ["fact:laras.photo", "trust:25", "give:coffee:2", "give:sugar:2", "xp:photography:60"] },
+    { "id": "owa", "start": true, "when": ["!quest:owa", "!done:owa"], "say": [
+        ["Sst. Dengar. Itu betina dari keluarga C. Lagunya sembilan puluh detik, dan ia tidak pernah mengulang urutan yang sama.", "Shh. Listen. That's the female of family C. The song lasts ninety seconds and she never repeats the same order."],
+        ["Saya butuh foto untuk sensus. Tiga tahun lalu ada tujuh keluarga. Sekarang saya hanya mendengar empat.", "I need photographs for the census. Three years ago there were seven families. Now I only hear four."] ],
+      "choices": [ { "say": ["Aku bawa kamera. Aku bantu.", "I have a camera. I'll help."], "do": ["quest:owa", "trust:10"], "to": "how" }, { "say": ["Ada yang aneh akhir-akhir ini?", "Anything strange lately?"], "to": "strange" } ] },
+    { "id": "how", "say": [["Tekan P untuk mode foto. Jangan mengejar. Duduk, tunggu, biarkan mereka terbiasa. Fokuskan ke mata.", "Press P for photo mode. Don't chase. Sit, wait, let them get used to you. Focus on the eyes."]] },
+    { "id": "strange", "say": [["Perekam saya menangkap keheningan. Semua satwa, serentak, sekitar pukul dua dini hari. Lalu nada rendah, 82 hertz. Seperti gong besar yang jauh.", "My recorders are picking up silence. Every animal at once, around two in the morning. Then a low note, 82 hertz. Like a big gong, far away."]], "do": ["fact:clue.silence"], "choices": [ { "say": ["Aku bantu soal fotonya.", "I'll help with the photographs."], "do": ["quest:owa", "trust:10"], "to": "how" }, { "say": ["Aku harus jalan.", "I have to go."] } ] },
+    { "id": "idle", "start": true, "say": [["Kalau semua suara berhenti mendadak, itu bukan kebetulan. Itu pemangsa, atau sesuatu yang lebih tua dari itu.", "If every sound stops at once, it is not chance. It's a predator, or something older."]] }
+  ],
+  "made": [
+    { "id": "sunrise", "start": true, "when": ["!quest:puncak", "!done:puncak"], "say": [["Dari Tabanan ke sini naik motor, lalu jalan kaki, lalu lututku mogok. Seratus meter vertikal lagi dan aku menyerah.", "From Tabanan by motorbike, then on foot, then my knees went on strike. A few hundred metres short, and I gave up."]],
+      "choices": [ { "say": ["Mau kuambilkan foto matahari terbitnya?", "Shall I photograph the sunrise for you?"], "do": ["quest:puncak", "trust:15"], "to": "thanks" }, { "say": ["Istirahat dulu saja.", "Rest for now."] } ] },
+    { "id": "thanks", "say": [["Serius? Puncak Sangkala, sebelum jam tujuh pagi. Di Bali kami bilang, gunung itu tempat suci. Titip salam, ya.", "Really? Sangkala Summit, before seven in the morning. In Bali we say mountains are holy. Give it my greetings."]] },
+    { "id": "photo", "start": true, "when": ["photo.sunrise", "quest:puncak", "!made.photo"], "say": [["Astungkara... Lihat kabutnya. Seperti laut. Ini, bawa canangku. Letakkan di beringin tua, dia akan mengerti.", "Astungkara... Look at the mist. It's like a sea. Here, take my offering. Leave it at the old banyan. It will understand."]], "do": ["fact:made.photo", "give:offering:1", "trust:25", "xp:endurance:60"] },
+    { "id": "idle", "start": true, "say": [["Tadi malam ada yang berdiri di pinggir kemah. Aku bagi kopi, dia pergi. Tamu tetap tamu, kan?", "Last night someone was standing at the edge of the camp. I shared my coffee, and they left. A guest is a guest, right?"]] }
+  ],
+  "ojo": [
+    { "id": "coffee", "start": true, "when": ["quest:kopi", "item:kopi_tubruk:1", "!ojo.coffee"], "say": [
+        ["Ah. Nah, ini baru kopi.", "Ah. Now that is coffee."],
+        ["Kamu tahu kenapa namanya Situ Leungit, danau yang hilang? Karena dulu di sini sawah Suwung. Setelah lereng runtuh, sungainya terbendung. Danau ini umurnya baru empat puluh tujuh tahun.", "Do you know why it is called the Lost Lake? These used to be Suwung's rice fields. When the slope came down it dammed the river. This lake is only forty-seven years old."] ], "do": ["take:kopi_tubruk:1", "fact:ojo.coffee", "trust:20", "give:fish:2", "journal:lake"] },
+    { "id": "meet", "start": true, "when": ["!quest:kopi", "!done:kopi"], "say": [["Pelan-pelan jalannya, ikannya dengar. Saya Ojo. Mancing di sini sudah tiga puluh tahun, ngopi enak baru dua kali.", "Walk softly, the fish can hear you. I'm Ojo. Thirty years fishing here, and only two good cups of coffee."]],
+      "choices": [ { "say": ["Akan kuseduhkan kopi.", "I'll brew you some."], "do": ["quest:kopi", "trust:10"], "to": "fish" }, { "say": ["Boleh aku ikut memancing?", "May I fish with you?"], "to": "fish" } ] },
+    { "id": "fish", "say": [["Pinjam joran cadangan saya. Lempar, tunggu pelampungnya tenggelam, lalu tarik. Kalau talinya tegang sekali, lepas dulu. Ikan juga perlu napas.", "Borrow my spare rod. Cast, wait for the float to go under, then pull. When the line is very tight, ease off. The fish needs to breathe too."]], "do": ["give:rod:1", "fact:ojo.rod"] },
+    { "id": "idle", "start": true, "say": [["Kalau malam terdengar gamelan dari air terjun, jangan dibalas dengan siulan. Dengarkan saja.", "If you hear a gamelan from the falls at night, don't whistle back. Just listen."]] }
+  ],
+  "dimas": [
+    { "id": "found", "start": true, "when": ["!dimas.found"], "say": [
+        ["Kamu... nyata? Tolong bilang kamu nyata.", "Are you... real? Please tell me you're real."],
+        ["Aku menemukannya. Gong itu, di ceruk paling dalam. Kuangkat untuk kufoto, lalu batunya bergeser. Kakiku.", "I found it. The gong, in the deepest niche. I lifted it to photograph it, and the rocks shifted. My leg."] ], "do": ["fact:dimas.found", "give:gong:1"], "choices": [ { "say": ["Tenang. Aku obati kakimu dulu.", "Easy. Let me see to that leg first."], "to": "treat" }, { "say": ["Semua orang mencarimu. Kenapa sendirian?", "Everyone is looking for you. Why did you come alone?"], "to": "why" } ] },
+    { "id": "why", "say": [["Yang memotret Suwung itu kakekku. Ia yang membawa kolektor itu ke kampung. Aku ingin mengembalikan sesuatu, dan malah hampir mengulanginya.", "The man who photographed Suwung was my grandfather. He was the one who brought the collector there. I wanted to give something back, and I nearly did the same thing over again."]], "do": ["fact:clue.guilt", "journal:guilt"], "choices": [ { "say": ["Kita obati kakimu.", "Let's treat that leg."], "to": "treat" } ] },
+    { "id": "treat", "start": true, "when": ["dimas.found", "!dimas.treated"], "say": [["Kalau punya perban atau tapal binahong... aku bisa jalan, pelan-pelan.", "If you have a bandage or some binahong poultice... I can walk, slowly."]],
+      "choices": [
+        { "say": ["Balut dengan perban.", "Wrap it with a bandage."], "when": ["item:bandage:1"], "do": ["take:bandage:1", "fact:dimas.treated", "trust:20"], "to": "up" },
+        { "say": ["Tempelkan tapal binahong.", "Apply a binahong poultice."], "when": ["item:poultice:1"], "do": ["take:poultice:1", "fact:dimas.treated", "trust:20"], "to": "up" },
+        { "say": ["Aku cari obatnya dulu. Tunggu di sini.", "I'll go and find something. Wait here."] } ] },
+    { "id": "up", "say": [["Berhasil. Aku ikut di belakangmu. Dan gong itu... keputusannya kuserahkan padamu. Aku sudah cukup salah memutuskan.", "That works. I'll follow you. And the gong... I leave that to you. I've made enough bad decisions."]] },
+    { "id": "return", "start": true, "when": ["gong.returned"], "say": [["Dengar? Burungnya bernyanyi lagi.", "Hear that? The birds are singing again."]] },
+    { "id": "kept", "start": true, "when": ["gong.kept"], "say": [["Foto ini akan ada di semua sampul majalah. Entah kenapa aku tidak merasa senang.", "This photograph will be on every magazine cover. I don't know why that doesn't make me happy."]] },
+    { "id": "idle", "start": true, "say": [["Jalan saja. Aku kuat, asal jangan lari.", "Lead on. I'll manage, as long as we don't run."]] }
+  ],
+  "companion": [
+    { "id": "talk", "start": true, "say": [["Bagaimana, istirahat atau lanjut?", "So, do we rest or press on?"]],
+      "choices": [
+        { "say": ["Tunggu di sini sebentar.", "Wait here for a bit."], "do": ["companion:wait"] },
+        { "say": ["Ayo, ikut aku.", "Come on, follow me."], "do": ["companion:follow"] },
+        { "say": ["Menurutmu apa yang terjadi di sini?", "What do you think happened here?"], "to": "theory" },
+        { "say": ["Kamu baik-baik saja?", "Are you all right?"], "to": "care" } ] },
+    { "id": "theory", "when": ["found.ledger"], "say": [["Orang-orang itu menebang lerengnya sendiri, lalu menyalahkan gong. Atau sebaliknya. Mungkin dua-duanya benar.", "They cleared their own hillside and then blamed the gong. Or the other way round. Maybe both are true."]], "else": "theory2" },
+    { "id": "theory2", "when": ["found.camera"], "say": [["Dimas tidak tersesat. Ia mengikuti sesuatu. Tiga foto itu seperti peta.", "Dimas wasn't lost. He was following something. Those three photographs are like a map."]], "else": "theory3" },
+    { "id": "theory3", "say": [["Belum tahu. Tapi orang yang siap bermalam satu hari tidak menghilang tiga hari tanpa alasan.", "I don't know yet. But someone packed for one night doesn't vanish for three days without a reason."]] },
+    { "id": "care", "say": [["Kaki pegal, kepala jernih. Terima kasih sudah bertanya.", "Sore feet, clear head. Thank you for asking."]], "do": ["spirit:8"] }
+  ]
+}

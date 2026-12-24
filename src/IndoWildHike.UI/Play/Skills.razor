@@ -1,0 +1,12 @@
+@inherits GameComponent
+<ul class="skills">
+    @foreach (var skill in Host.Content.Skills.Values)
+    {
+        var level = Game.Skill(skill.Id);
+        <li>
+            <Cloud Bands="5" Value="@((level + (level < 5 ? Game.SkillProgress(skill.Id) : 0)) / 5f)" Label="@T($"Tingkat {level} dari 5", $"Level {level} of 5")" />
+            <div><h3>@T(skill.Name)</h3><p>@T(skill.Text)</p></div>
+        </li>
+    }
+</ul>
+<p class="fine">@T("Keahlian tumbuh dari melakukannya. Satu awan penuh berarti tingkat lima.", "Skills grow by doing. A full cloud is level five.")</p>

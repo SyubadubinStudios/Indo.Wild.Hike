@@ -1,0 +1,56 @@
+@inherits GameComponent
+<div class="split">
+    <div>
+        <h3>@T("Mendirikan kemah", "Set up camp")</h3>
+        <ul class="recipes">
+            <li><div><strong>@T("Tenda", "Tent")</strong><span class="fine">@T("Tempat tidur kering. Di area kemah saja.", "A dry place to sleep. Camps only.")</span></div><button class="button" disabled="@(!Game.AtCamp || !Game.Inventory.Has("tent"))" @onclick="Tent">@T("Dirikan", "Pitch")</button></li>
+            <li><div><strong>@T("Api unggun", "Campfire")</strong><span class="needs"><em class="@Enough("firewood", 3)">@T(Host.Content.NameOf("firewood")) @Game.Inventory.Count("firewood")/3</em></span></div><button class="button" disabled="@(!Game.AtCamp || !Game.Inventory.Has("firewood", 3))" @onclick="Fire">@T("Nyalakan", "Light")</button></li>
+        </ul>
+        @if (!Game.AtCamp)
+        {
+            <p class="fine">@T("Kamu belum di area kemah. Cari ikon tenda di peta.", "You're not at a camp. Look for the tent icon on the map.")</p>
+        }
+        <h3>@T("Merakit", "Craft")</h3>
+        @List("craft")
+    </div>
+    <div>
+        <h3>@T("Memasak", "Cook")</h3>
+        @if (!Game.LitFireNearby)
+        {
+            <p class="fine">@T("Berdirilah di dekat api yang menyala untuk memasak.", "Stand by a lit fire to cook.")</p>
+        }
+        @List("cook")
+    </div>
+</div>
+@code {
+    private RenderFragment List(string kind) => @<ul class="recipes">
+        @foreach (var recipe in Host.Content.Recipes.Values.Where(r => r.Kind == kind))
+        {
+            <li>
+                <div>
+                    <strong>@T(Host.Content.NameOf(recipe.Makes))</strong>
+                    <span class="needs">@foreach (var (item, count) in recipe.Needs) { <em class="@Enough(item, count)">@T(Host.Content.NameOf(item)) @Game.Inventory.Count(item)/@count</em> }</span>
+                </div>
+                <button class="button" disabled="@(!Game.CanMake(recipe))" @onclick="() => Make(recipe)">@(kind == "cook" ? T("Masak", "Cook") : T("Rakit", "Craft"))</button>
+            </li>
+        }
+    </ul>;
+
+    private string Enough(string item, int count) => Game.Inventory.Has(item, count) ? "have" : "";
+    private Task Make(Recipe recipe)
+    {
+        if (recipe.Kind == "cook") return Host.CookAsync(recipe.Id);
+        Game.Craft(recipe.Id);
+        return Task.CompletedTask;
+    }
+    private async Task Tent()
+    {
+        await Host.ShowAsync(Overlay.None);
+        Game.PitchTent();
+    }
+    private async Task Fire()
+    {
+        await Host.ShowAsync(Overlay.None);
+        Game.BuildCampfire();
+    }
+}

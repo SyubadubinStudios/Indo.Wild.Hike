@@ -1,0 +1,25 @@
+@inherits GameComponent
+<section class="credits" aria-label="@T("Kredit", "Credits")">
+    <div class="credits-roll" @onanimationend="Close">
+        <h2 class="title"><span>Indo</span><span>Wild</span><span>Hike</span></h2>
+        <p class="credits-main">Dibuat oleh <strong>Ariana Mischa Fadhila</strong> dan <strong>Raihanna Feyza Jasmine</strong> dari Syubadubin Studios</p>
+        @foreach (var (heading, lines) in Rolls)
+        {
+            <div><h3>@T(heading)</h3>@foreach (var line in lines) { <p>@T(line)</p> }</div>
+        }
+        <p class="credits-last">@T("Kalau mendaki, bawa pulang sampahmu. Ucapkan punten.", "When you hike, carry your litter home. Say punten.")</p>
+    </div>
+    <button class="button credits-close" @onclick="Close">@T("Tutup", "Close")</button>
+</section>
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private Task Close() => OnClose.InvokeAsync();
+
+    private static readonly (Text, Text[])[] Rolls =
+    [
+        (("Terinspirasi oleh", "Inspired by"), [("Gunung-gunung Jawa Barat dan orang-orang yang menjaganya", "The mountains of West Java and the people who keep them"), ("Batik Mega Mendung dari Cirebon", "Mega Mendung batik from Cirebon"), ("Gamelan degung Sunda", "Sundanese gamelan degung")]),
+        (("Dibangun dengan", "Built with"), [(".NET, Blazor, Three.js, Rapier, postprocessing, N8AO", ".NET, Blazor, Three.js, Rapier, postprocessing, N8AO"), ("Blender Human Base Meshes, CC0", "Blender Human Base Meshes, CC0"), ("Bricolage Grotesque dan Plus Jakarta Sans, SIL OFL", "Bricolage Grotesque and Plus Jakarta Sans, SIL OFL"), ("Potret, sketsa, dan gambar kunci dibuat dengan bantuan AI", "Portraits, sketches and key art made with AI assistance")]),
+        (("Catatan", "A note"), [("Lembah Kabut dan warganya rekaan. Satwa di dalamnya nyata, dan sebagian besar dilindungi.", "The Valley of Mist and its people are fictional. Its animals are real, and most are protected.")]),
+    ];
+}

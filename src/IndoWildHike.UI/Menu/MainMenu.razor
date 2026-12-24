@@ -1,0 +1,71 @@
+@inherits GameComponent
+<div class="menu">
+    <Skyline />
+    @if (Host.Page == MenuPage.Home)
+    {
+        <div class="title-block">
+            <h1 class="title"><span>Indo</span><span>Wild</span><span>Hike</span></h1>
+            <nav class="menu-nav" aria-label="@T("Menu utama", "Main menu")">
+                @if (_latest is { } save)
+                {
+                    <button class="menu-main" @onclick="() => Host.LoadAsync(save.Slot)">
+                        @T("Lanjutkan", "Continue")
+                        <small>@T($"Hari {save.Day}, pukul {Host.Clock(save.Hour)}", $"Day {save.Day}, {Host.Clock(save.Hour)}")@(PlaceName(save) is { } place ? $", {place}" : "")</small>
+                    </button>
+                }
+                <button class="menu-main" @onclick="() => Host.Open(MenuPage.New)">@T("Ekspedisi baru", "New expedition")</button>
+                <div class="menu-row">
+                    @if (_latest is not null)
+                    {
+                        <button @onclick="() => Host.Open(MenuPage.Saves)">@T("Muat", "Load")</button>
+                    }
+                    <button @onclick="() => Host.Open(MenuPage.Coop)">@T("Mendaki bersama", "Hike together")</button>
+                    <button @onclick="() => Host.Open(MenuPage.Settings)">@T("Pengaturan", "Settings")</button>
+                    <button @onclick="() => Host.Open(MenuPage.Credits)">@T("Kredit", "Credits")</button>
+                    <button @onclick="Host.Quit">@T("Keluar", "Quit")</button>
+                </div>
+            </nav>
+        </div>
+        <button class="language" @onclick="SwitchLanguage">@T("English", "Bahasa Indonesia")</button>
+    }
+    else if (Host.Page == MenuPage.Credits)
+    {
+        <Credits OnClose="() => Host.Open(MenuPage.Home)" />
+    }
+    else
+    {
+        <section class="sheet">
+            <header><button class="back" @onclick="() => Host.Open(MenuPage.Home)">@T("Kembali", "Back")</button><h2>@Heading</h2></header>
+            <div class="sheet-body">
+                @switch (Host.Page)
+                {
+                    case MenuPage.New: <NewExpedition />; break;
+                    case MenuPage.Saves: <Saves />; break;
+                    case MenuPage.Coop: <Coop />; break;
+                    case MenuPage.Settings: <SettingsForm />; break;
+                }
+            </div>
+        </section>
+    }
+</div>
+@code {
+    private SaveSummary? _latest;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _latest = Host.Store.List().FirstOrDefault();
+    }
+
+    private string? PlaceName(SaveSummary save) => Host.World.Region.Pois.FirstOrDefault(p => p.Id == save.Place) is { } poi ? T(poi.Name) : null;
+
+    private Task SwitchLanguage() => Host.ChangeSettingsAsync(Host.Settings with { Language = Host.Language == Language.Indonesian ? Language.English : Language.Indonesian });
+
+    private string Heading => Host.Page switch
+    {
+        MenuPage.New => T("Ekspedisi baru", "New expedition"),
+        MenuPage.Saves => T("Muat ekspedisi", "Load an expedition"),
+        MenuPage.Coop => T("Mendaki bersama", "Hike together"),
+        _ => T("Pengaturan", "Settings"),
+    };
+}

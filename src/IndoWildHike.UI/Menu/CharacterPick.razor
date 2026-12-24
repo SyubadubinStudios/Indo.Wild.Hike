@@ -1,0 +1,19 @@
+@inherits GameComponent
+<div class="characters" role="radiogroup" aria-label="@T("Pilih pendaki", "Choose a hiker")">
+    @foreach (var (id, name, line) in People)
+    {
+        <button type="button" role="radio" aria-checked="@(Value == id ? "true" : "false")" class="character" @onclick="() => ValueChanged.InvokeAsync(id)">
+            <img src="_content/IndoWildHike.UI/img/portraits/@(id).webp" alt="" />
+            <span><strong>@name</strong>@T(line)</span>
+        </button>
+    }
+</div>
+@code {
+    [Parameter] public string Value { get; set; } = "arga";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    private static readonly (string, string, Text)[] People =
+    [
+        ("arga", "Arga", ("Pendaki profesional dan relawan SAR dari Bandung. Kuat menanjak, tidak percaya hantu.", "Professional hiker and rescue volunteer from Bandung. Strong on climbs, doesn't believe in ghosts.")),
+        ("kirana", "Kirana", ("Fotografer satwa dari Garut. Bermata jeli. Neneknya dulu bercerita soal gamelan di lembah.", "Wildlife photographer from Garut with a sharp eye. Raised on stories of a gamelan in the valley.")),
+    ];
+}

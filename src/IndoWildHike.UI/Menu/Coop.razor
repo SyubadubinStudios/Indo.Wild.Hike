@@ -1,0 +1,40 @@
+@inherits GameComponent
+<p>@T("Dua sampai empat pendaki di lembah yang sama. Penemuan satu orang berlaku untuk semua. Ekspedisi bersama tidak disimpan.", "Two to four hikers in the same valley. What one finds, everyone has found. Shared expeditions are not saved.")</p>
+<CharacterPick @bind-Value="_character" />
+<div class="fields">
+    <label>@T("Nama kamu", "Your name")<input @bind="_name" maxlength="20" autocomplete="off" /></label>
+    <label>@T("Kode rombongan", "Party code")<input @bind="_code" maxlength="6" class="code" autocomplete="off" spellcheck="false" /></label>
+    <label>@T("Alamat server", "Server address")<input @bind="_server" autocomplete="off" spellcheck="false" /></label>
+</div>
+<p class="fine">@T("Bagikan kode ini ke teman, atau ketik kode mereka.", "Share this code with friends, or type theirs.")</p>
+@if (_error is not null)
+{
+    <p class="error" role="alert">@_error</p>
+}
+<button class="button primary" disabled="@_busy" @onclick="Join">@(_busy ? T("Menghubungi server", "Contacting the server") : T("Bergabung", "Join"))</button>
+@code {
+    private string _character = "arga", _name = "", _code = "", _server = "";
+    private string? _error;
+    private bool _busy;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        (_name, _server) = (Host.Settings.PlayerName, Host.Settings.ServerUrl);
+        _code = new string(Random.Shared.GetItems("ABCDEFGHJKLMNPQRSTUVWXYZ23456789".AsSpan(), 6));
+    }
+
+    private async Task Join()
+    {
+        var code = _code.Trim().ToUpperInvariant();
+        if (!Networking.CoopProtocol.IsRoomCode(code))
+        {
+            _error = T("Kode terdiri dari enam huruf A sampai Z atau angka 2 sampai 9.", "A code is six characters: letters A to Z or digits 2 to 9.");
+            return;
+        }
+        (_busy, _error) = (true, null);
+        await Host.ChangeSettingsAsync(Host.Settings with { PlayerName = _name.Trim(), ServerUrl = _server.Trim() });
+        _error = await Host.JoinAsync(_server.Trim(), code, _name.Trim(), new SessionRules(_character, 1, Host.Settings.Horror, Host.Settings.Guidance));
+        _busy = false;
+    }
+}

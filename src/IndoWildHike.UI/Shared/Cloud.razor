@@ -1,0 +1,35 @@
+@* Mega Mendung: the seven-banded cloud of Cirebon batik. Lit bands show a value, from the heart outward. *@
+<svg class="cloud @Class" viewBox="0 0 100 62" role="img" aria-label="@Label">
+    @for (var i = Bands - 1; i >= 0; i--)
+    {
+        var scale = Heart + (1 - Heart) * i / (Bands - 1);
+        var lit = Math.Clamp(Value * Bands - i, 0, 1);
+        <path d="@Shape" transform="@Transform(scale)" fill="var(--band-off)" />
+        @if (lit > 0.02f)
+        {
+            <path class="lit" d="@Shape" transform="@Transform(scale)" style="fill:@Shade(i);opacity:@F(0.25f + 0.75f * lit)" />
+        }
+    }
+    @if (Icon is not null)
+    {
+        <path d="@Icons.Path(Icon)" transform="translate(39 22) scale(1.08)" fill="@(Value > 0.04f ? "var(--nila-deep)" : "var(--ink)")" />
+    }
+</svg>
+
+@code {
+    private const string Shape = "M7 50C-1 44 3 32 14 33 11 21 25 13 34 20 37 5 60 1 67 14 77 7 92 15 89 27 100 29 101 44 91 47 86 57 70 57 64 52 54 60 40 59 34 53 25 59 13 58 7 50Z";
+
+    [Parameter] public float Value { get; set; } = 1;
+    [Parameter] public int Bands { get; set; } = 7;
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string Class { get; set; } = "";
+
+    // With a glyph inside, the pale heart must be big enough to carry it.
+    private float Heart => Icon is null ? 1f / Bands : 0.56f;
+
+    private static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+    private static string Transform(float s) => $"translate({F(52 * (1 - s))} {F(35 * (1 - s))}) scale({F(s)})";
+    // Palest at the heart, deepest at the rim.
+    private string Shade(int band) => $"color-mix(in oklab, var(--band-core) {F(100 - 100f * band / Bands)}%, var(--band-rim))";
+}

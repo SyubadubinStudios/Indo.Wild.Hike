@@ -1,0 +1,14 @@
+@inherits GameComponent
+@if (Game.Cooking is { } cooking)
+{
+    <section class="minigame">
+        <h2>@T(Host.Content.NameOf(cooking.Recipe.Makes))</h2>
+        <div class="doneness" role="img" aria-label="@T("Tingkat kematangan", "Doneness")">
+            <b style="left:@P(cooking.ZoneStart);width:@P(cooking.ZoneEnd - cooking.ZoneStart)"></b>
+            <i style="left:@P(cooking.Needle)"></i>
+            <span>@T("Mentah", "Raw")</span><span>@T("Gosong", "Burnt")</span>
+        </div>
+        <button class="button primary" @onclick="Host.FinishCookingAsync"><Key>E</Key>@T("Angkat dari api", "Take it off the fire")</button>
+    </section>
+}
+@code { private static string P(float v) => (v * 100).ToString("0.#", CultureInfo.InvariantCulture) + "%"; }

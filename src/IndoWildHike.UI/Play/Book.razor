@@ -1,0 +1,28 @@
+@inherits GameComponent
+<section class="book">
+    <header>
+        <nav role="tablist">
+            @foreach (var (overlay, key, name) in Tabs)
+            {
+                <button role="tab" aria-selected="@(Host.Overlay == overlay ? "true" : "false")" @onclick="() => Host.ShowAsync(overlay)"><Key>@key</Key>@name</button>
+            }
+        </nav>
+        <button class="back" @onclick="() => Host.ShowAsync(Overlay.None)">@T("Tutup", "Close") <Key>Esc</Key></button>
+    </header>
+    <div class="book-body">
+        @switch (Host.Overlay)
+        {
+            case Overlay.Pack: <Pack />; break;
+            case Overlay.Journal: <JournalPages />; break;
+            case Overlay.Map: <MapPage />; break;
+            case Overlay.Camp: <Camp />; break;
+            case Overlay.Skills: <Skills />; break;
+        }
+    </div>
+</section>
+@code {
+    private (Overlay, string, string)[] Tabs =>
+    [
+        (Overlay.Pack, "I", T("Ransel", "Pack")), (Overlay.Journal, "J", T("Jurnal", "Journal")), (Overlay.Map, "M", T("Peta", "Map")), (Overlay.Camp, "B", T("Kemah", "Camp")), (Overlay.Skills, "K", T("Keahlian", "Skills")),
+    ];
+}

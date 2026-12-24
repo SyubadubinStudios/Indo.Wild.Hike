@@ -1,0 +1,15 @@
+@inherits GameComponent
+<Options Label="@T("Kengerian", "Horror")" TValue="HorrorLevel" Value="Value" ValueChanged="ValueChanged"
+         Items="@([(HorrorLevel.Off, T("Mati", "Off")), (HorrorLevel.Mild, T("Ringan", "Mild")), (HorrorLevel.Adventure, T("Petualangan", "Adventure")), (HorrorLevel.Hardcore, T("Penuh", "Hardcore"))])"
+         Hint="@Hint" />
+@code {
+    [Parameter] public HorrorLevel Value { get; set; }
+    [Parameter] public EventCallback<HorrorLevel> ValueChanged { get; set; }
+    private string Hint => Value switch
+    {
+        HorrorLevel.Off => T("Tidak ada makhluk halus. Misterinya tetap utuh.", "No spirits. The mystery stays whole."),
+        HorrorLevel.Mild => T("Bayangan dan suara dari kejauhan. Tidak ada yang mengejar.", "Shapes and sounds at a distance. Nothing chases you."),
+        HorrorLevel.Adventure => T("Mereka mendekat, dan kadang mengejar.", "They come close, and sometimes give chase."),
+        _ => T("Lebih sering, lebih cepat, dan tidak sabar.", "More often, faster, and out of patience."),
+    };
+}

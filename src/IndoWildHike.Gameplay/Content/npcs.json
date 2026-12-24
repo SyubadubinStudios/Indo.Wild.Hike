@@ -1,0 +1,24 @@
+[
+  { "id": "rini", "name": "Rini", "role": ["Jagawana", "Forest ranger"], "day": [
+    { "hour": 0, "x": -527, "z": 610, "yaw": 40, "clip": "Sit" }, { "hour": 5, "x": -519, "z": 606, "yaw": 160, "clip": "Idle" }, { "hour": 13, "x": -511, "z": 613, "yaw": 200, "clip": "Work" }, { "hour": 18, "x": -519, "z": 606, "yaw": 160, "clip": "Lantern" } ] },
+  { "id": "karta", "name": "Abah Karta", "role": ["Tetua kampung", "Village elder"], "day": [
+    { "hour": 0, "x": -646, "z": 684, "yaw": 40, "clip": "Sit" }, { "hour": 5, "x": -638, "z": 690, "yaw": 60, "clip": "Sit" }, { "hour": 16, "x": -628, "z": 694, "yaw": 20, "clip": "Idle" } ] },
+  { "id": "imas", "name": "Ceu Imas", "role": ["Pemilik warung", "Stall owner"], "day": [
+    { "hour": 0, "x": -603, "z": 719, "yaw": -110, "clip": "Sit" }, { "hour": 5, "x": -604, "z": 718, "yaw": -110, "clip": "Work" }, { "hour": 9, "x": -604, "z": 718, "yaw": -110, "clip": "Idle" } ] },
+  { "id": "dadang", "name": "Dadang", "role": ["Porter", "Porter"], "day": [
+    { "hour": 0, "x": -626, "z": 688, "yaw": 20, "clip": "Sit" }, { "hour": 5, "x": -577, "z": 668, "yaw": -120, "clip": "Sit" }, { "hour": 17, "x": -608, "z": 712, "yaw": 80, "clip": "Sit" } ] },
+  { "id": "suhro", "name": "Kang Suhro", "role": ["Perajin bambu", "Bamboo craftsman"], "day": [
+    { "hour": 0, "x": -640, "z": 722, "yaw": 100, "clip": "Sit" }, { "hour": 5, "x": -633, "z": 718.5, "yaw": -140, "clip": "Work" }, { "hour": 18, "x": -611, "z": 714, "yaw": 100, "clip": "Sit" } ] },
+  { "id": "asep", "name": "Asep", "role": ["Pemandu lokal", "Local guide"], "day": [
+    { "hour": 0, "x": -523, "z": 606, "yaw": 60, "clip": "Sit" }, { "hour": 5, "x": -476, "z": 452, "yaw": 150, "clip": "Idle" }, { "hour": 17, "x": -523, "z": 606, "yaw": 60, "clip": "Sit" } ] },
+  { "id": "togar", "name": "Bang Togar", "role": ["Tim SAR", "Search and rescue"], "day": [
+    { "hour": 0, "x": -210, "z": 376, "yaw": 90, "clip": "Sit" }, { "hour": 5, "x": -207, "z": 374, "yaw": 100, "clip": "Work" }, { "hour": 10, "x": -209, "z": 370, "yaw": -90, "clip": "Idle" }, { "hour": 18, "x": -207, "z": 374, "yaw": -80, "clip": "Lantern" } ] },
+  { "id": "laras", "name": "Dr. Laras", "role": ["Peneliti satwa", "Wildlife biologist"], "day": [
+    { "hour": 0, "x": -112, "z": -43, "yaw": 60, "clip": "Sit" }, { "hour": 5, "x": -97, "z": -37.4, "yaw": 10, "clip": "Photo" }, { "hour": 10, "x": -106, "z": -46, "yaw": -30, "clip": "Work" }, { "hour": 17, "x": -102, "z": -42, "yaw": 20, "clip": "Idle" } ] },
+  { "id": "made", "name": "Made", "role": ["Pendaki dari Bali", "Hiker from Bali"], "day": [
+    { "hour": 0, "x": 446, "z": -43, "yaw": -120, "clip": "Sit" }, { "hour": 7, "x": 441, "z": -45, "yaw": -150, "clip": "Sit" } ] },
+  { "id": "ojo", "name": "Mang Ojo", "role": ["Pemancing", "Fisherman"], "day": [
+    { "hour": 0, "x": 188, "z": 158, "yaw": -120, "clip": "Sit" }, { "hour": 5, "x": 141.7, "z": 134.6, "yaw": -139, "clip": "Fish" }, { "hour": 19, "x": 188, "z": 158, "yaw": -120, "clip": "Sit" } ] },
+  { "id": "dimas", "name": "Dimas", "role": ["Fotografer yang hilang", "The missing photographer"], "day": [
+    { "hour": 0, "x": 690, "z": -652.5, "yaw": 20, "clip": "Slump" } ] }
+]

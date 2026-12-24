@@ -1,0 +1,18 @@
+@inherits GameComponent
+<section class="loading" aria-live="polite">
+    <div class="loading-mark">
+        <Cloud Value="Host.LoadProgress" Label="@($"{Host.LoadProgress:P0}")" />
+        <p>@Line</p>
+    </div>
+</section>
+@code {
+    private string Line => Host.LoadProgress switch
+    {
+        < 0.15f => T("Membuka peta lembah", "Unfolding the map of the valley"),
+        < 0.4f => T("Menyusun lereng dan jalur", "Laying out slopes and trails"),
+        < 0.65f => T("Menanam sembilan belas ribu pohon", "Planting nineteen thousand trees"),
+        < 0.8f => T("Mengalirkan sungai", "Letting the river run"),
+        < 1 => T("Menunggu kabut turun", "Waiting for the mist to settle"),
+        _ => T("Punten", "Punten"),
+    };
+}

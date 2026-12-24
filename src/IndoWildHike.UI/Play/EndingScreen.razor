@@ -1,0 +1,23 @@
+@inherits GameComponent
+<Skyline />
+@if (Game.State.Ending is { } id && Host.Content.Story.Endings.TryGetValue(id, out var ending))
+{
+    <section class="ending">
+        <h1>@T(ending.Title)</h1>
+        @foreach (var paragraph in ending.Text)
+        {
+            <p>@T(paragraph)</p>
+        }
+        <dl>
+            <div><dt>@T("Lama ekspedisi", "Expedition")</dt><dd>@T($"{Game.Weather.Day} hari", Game.Weather.Day == 1 ? "1 day" : $"{Game.Weather.Day} days")</dd></div>
+            <div><dt>@T("Jarak", "Distance")</dt><dd>@($"{Game.State.Walked / 1000:0.0}") km</dd></div>
+            <div><dt>@T("Satwa dan makhluk", "Creatures met")</dt><dd>@Game.State.Journal.Count(j => j.Kind == "species") / @Host.Content.Species.Count</dd></div>
+            <div><dt>@T("Pamali dilanggar", "Taboos broken")</dt><dd>@Game.State.Violations</dd></div>
+        </dl>
+        <div class="menu-row">
+            <button class="button primary" @onclick="() => Host.ShowAsync(Overlay.Credits)">@T("Lihat kredit", "See the credits")</button>
+            <button class="button" @onclick="Host.ContinueExploringAsync">@T("Tetap di lembah", "Stay in the valley")</button>
+            <button class="button" @onclick="Host.GoToMenuAsync">@T("Menu utama", "Main menu")</button>
+        </div>
+    </section>
+}

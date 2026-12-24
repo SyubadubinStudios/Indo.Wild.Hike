@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Indo Wild Hike
+# The renderer's bundle, made by the build
+src/IndoWildHike.Renderer/wwwroot/dist/
+# Written by the image MCP server
+*_History.json

@@ -1,0 +1,98 @@
+@inherits GameComponent
+<div class="hud">
+    <div class="compass" aria-hidden="true">
+        <div class="compass-window">
+            <div id="compass-strip" class="compass-strip">
+                @for (var d = -180; d <= 540; d += 15)
+                {
+                    var label = Label(d);
+                    <span class="@(label is null ? "tick" : "point")" style="left:@(d * 3)px">@label</span>
+                }
+                @if (Bearing is { } bearing)
+                {
+                    for (var turn = -1; turn <= 1; turn++)
+                    {
+                        <span class="goal" style="left:@(((bearing + turn * 360) * 3).ToString("0", CultureInfo.InvariantCulture))px"></span>
+                    }
+                }
+            </div>
+        </div>
+        <p>@(Game.Place is { } place ? T(place.Name) : T("Hutan", "Forest")) <span>@Host.Clock(Game.Weather.Hour)</span> <span>@($"{Game.Altitude:0}") @T("mdpl", "m")</span></p>
+    </div>
+
+    @if (Game.Current is { } goal)
+    {
+        <div class="goal-card">
+            <p>@T(goal.Stage.Goal)</p>
+            @if (Game.State.Rules.Guidance == Guidance.Casual && goal.Target is { } target)
+            {
+                <span>@($"{MathX.DistanceXZ(target, Game.Position):0}") m</span>
+            }
+        </div>
+    }
+
+    <div class="body">
+        @foreach (var (icon, value, name, low) in Vitals)
+        {
+            <div class="vital @(value < 0.3f ? "low" : value < 0.6f ? "warn" : "")">
+                <Cloud Value="value" Icon="@icon" Label="@($"{name} {value:P0}")" />
+                @if (value < 0.3f)
+                {
+                    <span>@low</span>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="conditions">
+        @if (Game.Vitals.Wetness > 0.35f) { <span><Icon Name="rain" />@T("Basah", "Wet")</span> }
+        @if (Game.Vitals.Injury > 0.05f) { <span class="bad"><Icon Name="health" />@T("Cedera", "Injured")</span> }
+        @if (Game.Load > 0.85f) { <span class="@(Game.Load > 1 ? "bad" : "")"><Icon Name="weight" />@($"{Game.Inventory.Weight:0.0}") kg</span> }
+        @if (Host.RoomCode is { } room) { <span>@T("Rombongan", "Party") @room, @Host.Party.Count</span> }
+    </div>
+
+    <div class="center">
+        @if (Game.Vitals.Stamina < Game.Vitals.StaminaCeiling - 2 || Game.Report.Mode == Physics.MoveMode.Climb)
+        {
+            <div class="stamina @(Game.Vitals.Stamina < 20 ? "low" : "")" role="img" aria-label="@T("Stamina", "Stamina") @($"{Game.Vitals.Stamina:0}")"><i style="transform:scaleX(@((Game.Vitals.Stamina / 100).ToString("0.###", CultureInfo.InvariantCulture)))"></i></div>
+        }
+        @if (Game.ShouldGreet)
+        {
+            <p class="prompt hint"><Key>T</Key>@T("Ucapkan punten sebelum masuk", "Say punten before you enter")</p>
+        }
+        @if (Game.Activity == Activity.Resting)
+        {
+            <p class="prompt"><Key>R</Key>@T("Berdiri", "Stand up")</p>
+        }
+        else if (Game.Focus is { } focus)
+        {
+            <p class="prompt"><Key>E</Key>@T(focus.Prompt)@if (focus.Alternative is { } other) { <Key>R</Key>@T(other) }</p>
+        }
+    </div>
+
+    <ul class="gains">
+        @foreach (var toast in Host.Toasts.Where(t => t.Notice.Kind is NoticeKind.Item or NoticeKind.Skill or NoticeKind.Journal))
+        {
+            <li @key="toast.Id" class="@toast.Notice.Kind.ToString().ToLowerInvariant()">@T(toast.Notice.Text)</li>
+        }
+    </ul>
+</div>
+@code {
+    private (string Icon, float Value, string Name, string Low)[] Vitals =>
+    [
+        ("health", Game.Vitals.Health / 100, T("Kesehatan", "Health"), T("Terluka", "Hurt")),
+        ("food", Game.Vitals.Satiety / 100, T("Kenyang", "Food"), T("Lapar", "Hungry")),
+        ("water", Game.Vitals.Hydration / 100, T("Air", "Water"), T("Haus", "Thirsty")),
+        ("rest", Game.Vitals.Rest / 100, T("Istirahat", "Rest"), T("Mengantuk", "Tired")),
+        ("warmth", Game.Vitals.Warmth / 100, T("Hangat", "Warmth"), T("Kedinginan", "Cold")),
+        ("spirit", Game.Vitals.Spirit / 100, T("Nyali", "Nerve"), T("Ketakutan", "Afraid")),
+    ];
+
+    private float? Bearing => Game.State.Rules.Guidance == Guidance.Casual && Game.Current?.Target is { } target
+        ? ((180 - MathX.Heading(Game.Position, target) * 180 / MathF.PI) % 360 + 360) % 360 : null;
+
+    private string? Label(int degrees) => ((degrees + 360) % 360) switch
+    {
+        0 => T("U", "N"), 45 => T("TL", "NE"), 90 => T("T", "E"), 135 => T("TG", "SE"), 180 => T("S", "S"), 225 => T("BD", "SW"), 270 => T("B", "W"), 315 => T("BL", "NW"), _ => null,
+    };
+}

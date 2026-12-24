@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IndoWildHike.AI/IndoWildHike.AI.csproj" />
+    <Project Path="src/IndoWildHike.Core/IndoWildHike.Core.csproj" />
+    <Project Path="src/IndoWildHike.Desktop.Photino/IndoWildHike.Desktop.Photino.csproj" />
+    <Project Path="src/IndoWildHike.Desktop.WPF/IndoWildHike.Desktop.WPF.csproj" />
+    <Project Path="src/IndoWildHike.Gameplay/IndoWildHike.Gameplay.csproj" />
+    <Project Path="src/IndoWildHike.Networking/IndoWildHike.Networking.csproj" />
+    <Project Path="src/IndoWildHike.Persistence/IndoWildHike.Persistence.csproj" />
+    <Project Path="src/IndoWildHike.Physics/IndoWildHike.Physics.csproj" />
+    <Project Path="src/IndoWildHike.Renderer/IndoWildHike.Renderer.csproj" />
+    <Project Path="src/IndoWildHike.Server/IndoWildHike.Server.csproj" />
+    <Project Path="src/IndoWildHike.Tools/IndoWildHike.Tools.csproj" />
+    <Project Path="src/IndoWildHike.UI/IndoWildHike.UI.csproj" />
+    <Project Path="src/IndoWildHike.World/IndoWildHike.World.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IndoWildHike.Tests/IndoWildHike.Tests.csproj" />
+  </Folder>
+</Solution>

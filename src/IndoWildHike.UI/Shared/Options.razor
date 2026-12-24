@@ -1,0 +1,21 @@
+@typeparam TValue
+<fieldset class="options">
+    <legend>@Label</legend>
+    <div class="options-row">
+        @foreach (var (value, text) in Items)
+        {
+            <button type="button" aria-pressed="@(Equals(value, Value) ? "true" : "false")" @onclick="() => ValueChanged.InvokeAsync(value)">@text</button>
+        }
+    </div>
+    @if (Hint is not null)
+    {
+        <p class="fine">@Hint</p>
+    }
+</fieldset>
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public (TValue Value, string Text)[] Items { get; set; } = [];
+    [Parameter] public TValue? Value { get; set; }
+    [Parameter] public EventCallback<TValue> ValueChanged { get; set; }
+    [Parameter] public string? Hint { get; set; }
+}

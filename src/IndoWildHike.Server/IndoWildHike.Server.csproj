@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../IndoWildHike.Networking/IndoWildHike.Networking.csproj" />
+    <ProjectReference Include="../IndoWildHike.Gameplay/IndoWildHike.Gameplay.csproj" />
+  </ItemGroup>
+</Project>

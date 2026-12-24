@@ -1,0 +1,25 @@
+@inherits GameComponent
+<CharacterPick @bind-Value="_character" />
+<Options Label="@T("Kebutuhan tubuh", "Survival needs")" @bind-Value="_drain" Items="@([(0.5f, T("Santai", "Relaxed")), (1f, T("Normal", "Normal")), (1.5f, T("Berat", "Demanding"))])"
+         Hint="@T("Seberapa cepat lapar, haus, dan lelah datang.", "How fast hunger, thirst and tiredness set in.")" />
+<HorrorOption Value="_horror" ValueChanged="v => _horror = v" />
+<GuidanceOption Value="_guidance" ValueChanged="v => _guidance = v" />
+<button class="button primary" @onclick="Begin">@T("Mulai mendaki", "Start the hike")</button>
+@code {
+    private string _character = "arga";
+    private float _drain = 1;
+    private HorrorLevel _horror;
+    private Guidance _guidance;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        (_horror, _guidance) = (Host.Settings.Horror, Host.Settings.Guidance);
+    }
+
+    private async Task Begin()
+    {
+        await Host.ChangeSettingsAsync(Host.Settings with { Horror = _horror, Guidance = _guidance });
+        await Host.NewGameAsync(new SessionRules(_character, _drain, _horror, _guidance, (ulong)Random.Shared.NextInt64()));
+    }
+}

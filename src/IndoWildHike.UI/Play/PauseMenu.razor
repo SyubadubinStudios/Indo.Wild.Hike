@@ -1,0 +1,30 @@
+@inherits GameComponent
+<section class="pause">
+    <h2>@T("Istirahat sejenak", "Taking a breather")</h2>
+    <nav>
+        <button class="menu-main" @onclick="() => Host.ShowAsync(Overlay.None)">@T("Lanjut mendaki", "Keep hiking")</button>
+        @if (Host.CanSave)
+        {
+            <div class="menu-row">
+                <span>@T("Simpan ke", "Save to")</span>
+                @foreach (var slot in new[] { "1", "2", "3" })
+                {
+                    <button @onclick="() => Save(slot)">@(_saved == slot ? T($"Tersimpan di slot {slot}", $"Saved to slot {slot}") : T($"Slot {slot}", $"Slot {slot}"))</button>
+                }
+            </div>
+        }
+        <div class="menu-row">
+            <button @onclick="() => Host.ShowAsync(Overlay.Settings)">@T("Pengaturan", "Settings")</button>
+            <button @onclick="Host.GoToMenuAsync">@(Host.CanSave ? T("Simpan dan ke menu utama", "Save and go to the main menu") : T("Tinggalkan rombongan", "Leave the party"))</button>
+        </div>
+    </nav>
+</section>
+@code {
+    private string? _saved;
+
+    private void Save(string slot)
+    {
+        Host.SaveTo(slot);
+        _saved = slot;
+    }
+}

@@ -1,0 +1,98 @@
+@inherits GameComponent
+<nav class="subtabs">
+    @foreach (var (id, name) in new[] { ("quests", T("Tugas", "Tasks")), ("species", T("Satwa", "Wildlife")), ("photos", T("Foto", "Photos")), ("notes", T("Catatan", "Notes")) })
+    {
+        <button aria-pressed="@(_page == id ? "true" : "false")" @onclick="() => _page = id">@name</button>
+    }
+</nav>
+@switch (_page)
+{
+    case "quests":
+        <div class="split">
+            <ul class="quest-list">
+                @foreach (var (id, stage) in Game.State.Quests)
+                {
+                    var quest = Host.Content.Quests[id];
+                    <li><button aria-pressed="@(_quest == id ? "true" : "false")" class="@(stage >= quest.Stages.Length ? "done" : "")" @onclick="() => _quest = id"><span>@T(quest.Name)</span><small>@(stage >= quest.Stages.Length ? T("Selesai", "Done") : T(quest.Stages[stage].Goal))</small></button></li>
+                }
+            </ul>
+            <article class="notes-page">
+                @if (Host.Content.Quests.TryGetValue(_quest, out var open) && Game.State.Quests.TryGetValue(_quest, out var at))
+                {
+                    <h2>@T(open.Name)</h2>
+                    <p>@T(open.Summary)</p>
+                    @foreach (var stage in open.Stages.Take(at + 1).Reverse())
+                    {
+                        <p class="entry">@T(stage.Note)</p>
+                    }
+                    @if (at < open.Stages.Length && Game.Tracked != _quest)
+                    {
+                        <button class="button" @onclick="() => Game.Tracked = _quest">@T("Ikuti tugas ini", "Follow this task")</button>
+                    }
+                }
+            </article>
+        </div>
+        break;
+    case "species":
+        <ul class="species">
+            @foreach (var species in Host.Content.Species.Values)
+            {
+                var known = Known("species", species.Id);
+                var best = Game.State.Photos.Where(p => p.Subject == species.Id).Select(p => p.Score).DefaultIfEmpty().Max();
+                <li class="@(known ? "" : "unknown")">
+                    <img src="_content/IndoWildHike.UI/img/sketches/@(species.Id).webp" alt="" />
+                    <h3>@(known ? T(species.Name) : "?")</h3>
+                    @if (known)
+                    {
+                        <p class="fine"><i>@species.Latin</i>@(species.Protected ? T(", dilindungi", ", protected") : "")@(best > 0 ? T($", foto terbaik {best}", $", best photo {best}") : "")</p>
+                        <p>@T(species.Text)</p>
+                    }
+                    else
+                    {
+                        <p>@T(species.Tip)</p>
+                    }
+                </li>
+            }
+        </ul>
+        break;
+    case "photos":
+        @if (Game.State.Photos.Count == 0)
+        {
+            <p>@T("Belum ada foto. Tekan P di alam bebas untuk mengangkat kamera.", "No photos yet. Press P out in the wild to raise the camera.")</p>
+        }
+        <ul class="photos">
+            @foreach (var photo in Game.State.Photos.AsEnumerable().Reverse().Take(18))
+            {
+                <li @key="photo.Id"><img src="@Host.PhotoUri(photo.Id)" alt="" /><span>@(photo.Subject is { } s && Host.Content.Species.TryGetValue(s, out var info) ? T(info.Name) : T("Pemandangan", "Landscape")) <b>@photo.Score</b></span><small>@T($"Hari {photo.Day}, {Host.Clock(photo.Hour)}", $"Day {photo.Day}, {Host.Clock(photo.Hour)}")</small></li>
+            }
+        </ul>
+        break;
+    default:
+        <div class="notes-page columns">
+            @foreach (var entry in Game.State.Journal.Where(j => j.Kind is "lore" or "clue").Reverse())
+            {
+                var note = entry.Kind == "lore" ? Host.Content.Story.Lore[entry.Key] : Host.Content.Story.Clues[entry.Key];
+                <article><h3>@T(note.Title)</h3><p class="entry">@T(note.Text)</p><p class="fine">@T($"Hari {entry.Day}", $"Day {entry.Day}")</p></article>
+            }
+            @foreach (var echo in Host.Content.Story.Echoes.Where(e => Game.State.Facts.Contains("found.camera") && (Game.State.Facts.Contains($"echo.{e.Id}") || Game.ActiveEcho == e)))
+            {
+                <article class="echo-note"><img src="_content/IndoWildHike.UI/img/echo/@(echo.Id).webp" alt="" /><h3>@T(echo.Title)</h3><p class="entry">@T(echo.Back)</p>@if (Game.State.Facts.Contains($"echo.{echo.Id}")) { <p class="entry">@T(echo.Seen)</p> }</article>
+            }
+            @if (!Game.State.Facts.Contains("found.camera") && !Game.State.Journal.Exists(j => j.Kind is "lore" or "clue"))
+            {
+                <p>@T("Belum ada catatan. Bicaralah dengan warga dan periksa apa yang tertinggal di jalur.", "No notes yet. Talk to people and examine what has been left along the trail.")</p>
+            }
+        </div>
+        break;
+}
+@code {
+    private string _page = "quests", _quest = "kabut";
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _quest = Game.Tracked;
+    }
+
+    private bool Known(string kind, string key) => Game.State.Journal.Exists(j => j.Kind == kind && j.Key == key);
+}

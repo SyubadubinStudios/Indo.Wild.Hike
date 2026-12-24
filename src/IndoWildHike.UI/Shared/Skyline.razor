@@ -1,0 +1,31 @@
+@* The cloud sea on the title screen: three banks of Mega Mendung, each a scalloped outline echoed inward in seven shades. *@
+<div class="skyline" aria-hidden="true">
+    @for (var bank = 0; bank < 3; bank++)
+    {
+        <svg class="bank" style="--bank:@bank" viewBox="0 0 @(Period * 4) 460">
+            <defs><path id="bank-@bank" d="@Banks[bank]" /></defs>
+            @for (var band = 0; band < 7; band++)
+            {
+                <use href="#bank-@bank" class="band" style="--band:@band" stroke-width="@((6 - band) * 17)" />
+            }
+        </svg>
+    }
+</div>
+@code {
+    private const int Period = 1240;
+    private static readonly string[] Banks = [Build(0), Build(2), Build(5)];
+
+    /// <summary>Scallops climb to a crown and come down again, then repeat. Starting later in the cycle varies the banks.</summary>
+    private static string Build(int offset)
+    {
+        (int Width, int Rise)[] lobes = [(120, -34), (150, -46), (210, -30), (170, 44), (130, 40), (110, 22), (140, -26), (210, 30)];
+        var path = new System.Text.StringBuilder("M0 460V250");
+        for (var i = 0; i < lobes.Length * 4; i++)
+        {
+            var (width, rise) = lobes[(i + offset) % lobes.Length];
+            // The sweep makes each scallop lean over its neighbour, the way the wax lines do.
+            path.Append(CultureInfo.InvariantCulture, $"c{-width * 0.16f} {-width * 0.62f + rise} {width * 1.02f} {-width * 0.78f + rise} {width} {rise}");
+        }
+        return path.Append("V460Z").ToString();
+    }
+}

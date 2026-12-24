@@ -1,0 +1,59 @@
+@inherits GameComponent
+<section class="photo @(Host.AdjustingPhoto ? "adjusting" : "")">
+    <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    @if (Game.ActiveEcho is { } echo)
+    {
+        <figure class="echo">
+            <img src="_content/IndoWildHike.UI/img/echo/@(echo.Id).webp" alt="@T(echo.Title)" />
+            <figcaption>@T(echo.Back)</figcaption>
+            <Cloud Value="Game.EchoMatch" Label="@T("Kecocokan", "Match")" />
+        </figure>
+    }
+    @if (Host.LastPhoto is { } last)
+    {
+        <figure class="print" @key="last.Result.Photo.Id">
+            <img src="@last.Image" alt="" />
+            <figcaption>
+                @if (last.Result.Echo is not null)
+                {
+                    <strong>@T("Foto Gema cocok", "Echo photograph matched")</strong>
+                }
+                else if (last.Result.Score.Subject is { } subject)
+                {
+                    <strong>@Name(subject) <b>@last.Result.Score.Total</b></strong>
+                    <span>@T("Komposisi", "Composition") @last.Result.Score.Composition</span><span>@T("Ukuran", "Size") @last.Result.Score.Size</span><span>@T("Fokus", "Focus") @last.Result.Score.Sharpness</span><span>@T("Cahaya", "Light") @last.Result.Score.Light</span><span>@T("Momen", "Moment") @last.Result.Score.Moment</span>
+                }
+                else
+                {
+                    <strong>@T("Pemandangan", "Landscape") <b>@last.Result.Score.Total</b></strong>
+                }
+            </figcaption>
+        </figure>
+    }
+    <div class="photo-bar">
+        @if (Host.AdjustingPhoto)
+        {
+            <Slider Label="@T("Latar buram", "Background blur")" Value="Look.Aperture" ValueChanged="v => Host.SetLookAsync(Look with { Aperture = v })" />
+            <Slider Label="@T("Jarak fokus", "Focus distance")" Min="1" Max="60" Step="0.5f" Value="Look.Focus" ValueChanged="v => Host.SetLookAsync(Look with { Focus = v })" Text="@($"{Look.Focus:0.#} m")" />
+            <Slider Label="@T("Pencahayaan", "Exposure")" Min="0.4f" Max="2" Value="Look.Exposure" ValueChanged="v => Host.SetLookAsync(Look with { Exposure = v })" />
+            <div class="options-row">
+                @foreach (var (filter, name) in new[] { ("natural", T("Alami", "Natural")), ("nila", T("Nila", "Indigo")), ("senja", T("Senja", "Dusk")), ("arsip", T("Arsip 1979", "Archive 1979")) })
+                {
+                    <button aria-pressed="@(Look.Filter == filter ? "true" : "false")" @onclick="() => Host.SetLookAsync(Look with { Filter = filter })">@name</button>
+                }
+            </div>
+            <button class="button primary" @onclick="() => Host.AdjustPhotoAsync(false)">@T("Kembali membidik", "Back to framing")</button>
+        }
+        else
+        {
+            <p><Key>@T("Klik", "Click")</Key>@T("Potret", "Take photo")</p>
+            <p><Key>@T("Roda", "Wheel")</Key>@T("Perbesar", "Zoom")</p>
+            <p><Key>Tab</Key>@T("Atur kamera", "Adjust camera")</p>
+            <p><Key>P</Key>@T("Simpan kamera", "Put the camera away")</p>
+        }
+    </div>
+</section>
+@code {
+    private PhotoLook Look => Host.Look;
+    private string Name(string subject) => Host.Content.Species.TryGetValue(subject, out var species) ? T(species.Name) : Host.Content.Npcs.TryGetValue(subject, out var npc) ? npc.Name : Game.CompanionName;
+}

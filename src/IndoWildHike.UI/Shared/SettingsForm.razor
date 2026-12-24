@@ -1,0 +1,49 @@
+@inherits GameComponent
+@{ var s = Host.Settings; }
+<div class="settings">
+    <section>
+        @if (Host.Session is { } session)
+        {
+            <h3>@T("Ekspedisi ini", "This expedition")</h3>
+            <HorrorOption Value="session.State.Rules.Horror" ValueChanged="v => session.SetComfort(v, session.State.Rules.Guidance)" />
+            <GuidanceOption Value="session.State.Rules.Guidance" ValueChanged="v => session.SetComfort(session.State.Rules.Horror, v)" />
+        }
+        <h3>@T("Tampilan", "Display")</h3>
+        <Options Label="@T("Bahasa", "Language")" TValue="Language" Value="s.Language" ValueChanged="v => Set(s with { Language = v })" Items="@([(Language.Indonesian, "Bahasa Indonesia"), (Language.English, "English")])" />
+        <Options Label="@T("Kualitas gambar", "Graphics quality")" TValue="QualityPreset" Value="s.Quality" ValueChanged="v => Set(s with { Quality = v })"
+                 Items="@([(QualityPreset.Auto, T("Otomatis", "Auto")), (QualityPreset.Low, T("Rendah", "Low")), (QualityPreset.Medium, T("Sedang", "Medium")), (QualityPreset.High, T("Tinggi", "High")), (QualityPreset.Ultra, "Ultra")])"
+                 Hint="@T($"Sekarang: {Now.Item1}. Mengganti kualitas memuat ulang lembah.", $"Now: {Now.Item2}. Changing this reloads the valley.")" />
+        <Slider Label="@T("Kecerahan", "Brightness")" Min="0.6f" Max="1.6f" Value="s.Brightness" ValueChanged="v => Set(s with { Brightness = v })" />
+        <Slider Label="@T("Bidang pandang", "Field of view")" Min="45" Max="85" Step="1" Value="s.FieldOfView" ValueChanged="v => Set(s with { FieldOfView = v })" Text="@($"{s.FieldOfView:0}°")" />
+        <Slider Label="@T("Ukuran teks", "Text size")" Min="0.85f" Max="1.35f" Value="s.TextScale" ValueChanged="v => Set(s with { TextScale = v })" Text="@($"{s.TextScale * 100:0}%")" />
+        <button class="button" @onclick="Host.ToggleFullscreen">@T("Layar penuh", "Fullscreen") <Key>F11</Key></button>
+    </section>
+    <section>
+        <h3>@T("Suara", "Sound")</h3>
+        <Slider Label="@T("Semua", "Master")" Value="s.MasterVolume" ValueChanged="v => Set(s with { MasterVolume = v })" Text="@($"{s.MasterVolume * 100:0}%")" />
+        <Slider Label="@T("Musik", "Music")" Value="s.MusicVolume" ValueChanged="v => Set(s with { MusicVolume = v })" Text="@($"{s.MusicVolume * 100:0}%")" />
+        <Slider Label="@T("Alam dan efek", "Nature and effects")" Value="s.EffectsVolume" ValueChanged="v => Set(s with { EffectsVolume = v })" Text="@($"{s.EffectsVolume * 100:0}%")" />
+        <h3>@T("Kendali", "Controls")</h3>
+        <Slider Label="@T("Kepekaan kamera", "Camera sensitivity")" Min="0.3f" Max="2.5f" Value="s.Sensitivity" ValueChanged="v => Set(s with { Sensitivity = v })" />
+        <label class="check"><input type="checkbox" checked="@s.InvertY" @onchange="e => Set(s with { InvertY = (bool)e.Value! })" /> @T("Balik sumbu vertikal", "Invert vertical look")</label>
+        <label class="check"><input type="checkbox" checked="@s.CameraShake" @onchange="e => Set(s with { CameraShake = (bool)e.Value! })" /> @T("Guncangan kamera", "Camera shake")</label>
+        <dl class="keys">
+            @foreach (var (keys, what) in Controls)
+            {
+                <div><dt>@foreach (var key in keys) { <Key>@key</Key> }</dt><dd>@T(what)</dd></div>
+            }
+        </dl>
+    </section>
+</div>
+@code {
+    private (string, string) Now => Host.Quality switch { "low" => ("rendah", "low"), "medium" => ("sedang", "medium"), "high" => ("tinggi", "high"), _ => ("ultra", "ultra") };
+
+    private static readonly (string[], Text)[] Controls =
+    [
+        (["W", "A", "S", "D"], ("Berjalan, berenang, memanjat", "Walk, swim, climb")), (["Shift"], ("Berlari", "Run")), (["C"], ("Jongkok", "Crouch")), (["Space"], ("Melompat, pegang tebing", "Jump, grab a rock face")),
+        (["E"], ("Berinteraksi", "Interact")), (["R"], ("Pilihan kedua, duduk", "Second option, sit")), (["F"], ("Senter", "Lamp")), (["V"], ("Sudut pandang", "Change view")), (["P"], ("Kamera foto", "Camera")),
+        (["T"], ("Ucapkan punten", "Say punten")), (["G"], ("Bersiul", "Whistle")), (["I", "J", "M", "B", "K"], ("Ransel, jurnal, peta, kemah, keahlian", "Pack, journal, map, camp, skills")), (["H"], ("Sembunyikan tampilan", "Hide the interface")),
+    ];
+
+    private Task Set(GameSettings settings) => Host.ChangeSettingsAsync(settings);
+}

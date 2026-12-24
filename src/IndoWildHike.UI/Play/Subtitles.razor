@@ -1,0 +1,16 @@
+@inherits GameComponent
+<div class="subtitles @(Game.Talking is not null ? "above-talk" : Host.Overlay == Overlay.Photo ? "above-photo" : "")" aria-live="polite">
+    @foreach (var toast in Host.Toasts.Where(t => Shown(t.Notice.Kind)).TakeLast(3))
+    {
+        <p @key="toast.Id" class="@toast.Notice.Kind.ToString().ToLowerInvariant()">@if (toast.Notice.Speaker is { } speaker) { <strong>@speaker</strong> }@T(toast.Notice.Text)</p>
+    }
+</div>
+@code {
+    // Over a panel only warnings matter, because they answer the button just pressed. Endings and menus stay clean.
+    private bool Shown(NoticeKind kind) => Host.Overlay switch
+    {
+        Overlay.None or Overlay.Cooking or Overlay.Photo => kind is NoticeKind.Bark or NoticeKind.Story or NoticeKind.Warning or NoticeKind.Quest,
+        Overlay.Pack or Overlay.Journal or Overlay.Map or Overlay.Camp or Overlay.Skills => kind is NoticeKind.Warning,
+        _ => false,
+    };
+}

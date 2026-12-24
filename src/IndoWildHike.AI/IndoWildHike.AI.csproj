@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../IndoWildHike.World/IndoWildHike.World.csproj" />
+  </ItemGroup>
+</Project>

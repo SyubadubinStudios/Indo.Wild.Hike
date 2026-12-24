@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../IndoWildHike.Core/IndoWildHike.Core.csproj" />
+    <EmbeddedResource Include="../../worlds/**/*.*" LogicalName="worlds/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

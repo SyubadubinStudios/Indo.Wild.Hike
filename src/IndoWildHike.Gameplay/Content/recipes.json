@@ -1,0 +1,14 @@
+[
+  { "id": "boil", "kind": "cook", "needs": { "water_raw": 2 }, "makes": "water_clean", "count": 2, "speed": 0.55 },
+  { "id": "mi_rebus", "kind": "cook", "needs": { "noodles": 1, "water_clean": 1 }, "makes": "mi_rebus", "count": 1, "speed": 0.6, "leaves": "trash" },
+  { "id": "liwet", "kind": "cook", "needs": { "rice": 1, "salted_fish": 1, "chili": 1, "water_clean": 1 }, "makes": "liwet", "count": 2, "speed": 0.85 },
+  { "id": "grilled_fish", "kind": "cook", "needs": { "fish": 1 }, "makes": "grilled_fish", "count": 1, "speed": 0.8 },
+  { "id": "fern_veg", "kind": "cook", "needs": { "fern": 2, "chili": 1 }, "makes": "fern_veg", "count": 1, "speed": 0.95 },
+  { "id": "soup", "kind": "cook", "needs": { "mushroom": 3, "water_clean": 1 }, "makes": "soup", "count": 1, "speed": 0.7 },
+  { "id": "wedang", "kind": "cook", "needs": { "ginger": 1, "sugar": 1, "water_clean": 1 }, "makes": "wedang", "count": 1, "speed": 0.6 },
+  { "id": "kopi_tubruk", "kind": "cook", "needs": { "coffee": 1, "water_clean": 1 }, "makes": "kopi_tubruk", "count": 1, "speed": 0.7 },
+  { "id": "poultice", "kind": "craft", "needs": { "herb": 2 }, "makes": "poultice", "count": 1, "speed": 0 },
+  { "id": "bandage", "kind": "craft", "needs": { "herb": 1, "twine": 1 }, "makes": "bandage", "count": 1, "speed": 0 },
+  { "id": "rod", "kind": "craft", "needs": { "bamboo": 1, "twine": 1 }, "makes": "rod", "count": 1, "speed": 0 },
+  { "id": "offering", "kind": "craft", "needs": { "coffee": 1, "sugar": 1, "herb": 1 }, "makes": "offering", "count": 1, "speed": 0 }
+]
