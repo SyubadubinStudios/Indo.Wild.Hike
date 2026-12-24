@@ -4,7 +4,7 @@
 
 ## Memulai
 
-![Layar judul](../screenshots/menu.webp)
+![Layar judul](../screenshots/menu.png)
 
 **Ekspedisi baru** menanyakan empat hal:
 
@@ -46,7 +46,7 @@ Enam awan di kiri bawah adalah kesehatan, makan, minum, istirahat, kehangatan, d
 
 ## Kemah
 
-![Memasak](../screenshots/cook.webp)
+![Memasak](../screenshots/cook.png)
 
 Tenda dan api hanya boleh di tempat bertanda tenda pada peta. Tekan **B** di kemah untuk mendirikan tenda, menyalakan api, membuat barang, dan memasak. Masakan matang di bagian emas pada bilah; keahlian melebarkannya. Tidur di tenda dekat api paling memulihkan dan menyembuhkan.
 
@@ -54,13 +54,13 @@ Rebus air sungai sebelum diminum: satu dari tiga kali, air mentah membuatmu saki
 
 ## Kamera
 
-![Mencocokkan foto lama](../screenshots/echo.webp)
+![Mencocokkan foto lama](../screenshots/echo.png)
 
 **P** mengangkat kamera, roda mouse mengatur zoom, klik mengambil foto, dan **Tab** membuka fokus, blur, pencahayaan, serta empat gaya warna. Foto satwa dinilai dari ukuran dalam bingkai, ketajaman, sudut, dan perilaku. Bergeraklah pelan: mereka mendengar orang berlari dari jarak hampir 30 meter.
 
 **Foto Gema** menampilkan cetakan lama di sudut layar. Berdirilah di tempat fotografernya berdiri dan menghadaplah ke arah yang sama. Awan di bawah foto terisi emas saat kamu makin dekat.
 
-![Jurnal satwa](../screenshots/species.webp)
+![Jurnal satwa](../screenshots/species.png)
 
 ## Pamali
 
@@ -80,17 +80,17 @@ Kamu tidak bisa melawannya, dan tidak pernah perlu.
 - **Kabut** berlalu dalam semenit atau lebih sedikit. Jalur dan senter adalah temanmu.
 - **Macan tutul** hanyalah satwa. Jangan lari. Hadapi, mundur pelan, gunakan senter.
 
-![Genderuwo](../screenshots/giant.webp)
+![Genderuwo](../screenshots/giant.png)
 
 ## Mencari jalan
 
-![Peta](../screenshots/map.webp)
+![Peta](../screenshots/map.png)
 
 Makin pucat berarti makin tinggi. Garis putus kuning adalah jalur; yang putih jalur lama yang kamu temukan. Kompas di atas layar menunjukkan arah, dengan U berarti utara.
 
 ## Mendaki bersama
 
-![Pendaki lain di sawah](../screenshots/coop.webp)
+![Pendaki lain di sawah](../screenshots/coop.png)
 
 Semua orang masuk ke server yang sama dengan kode enam huruf yang sama. Yang ditemukan satu orang, ditemukan semua. Kesehatan, ransel, dan percakapan tetap milik masing-masing. Ekspedisi bersama tidak disimpan.
 

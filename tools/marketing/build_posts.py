@@ -6,6 +6,7 @@ Words are in posts.json, pictures in docs/marketing/art (illustrations) and docs
 Every picture says which of the two it is, so nobody takes a painting for the game.
 """
 import json
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -59,7 +60,7 @@ def animals(size, lang):
     im, cell = Image.new("RGB", size, NILA), (size[0] // 2, size[1] // 4)
     for i, (name, *names) in enumerate(DATA["animals"]):
         at = (i % 2 * cell[0], i // 2 * cell[1])
-        im.paste(cover(f"screenshots/satwa-{name}.jpg", (cell[0] - 3 * (1 - i % 2), cell[1] - 3), (0.5, 0.35)), at)
+        im.paste(cover(f"screenshots/satwa-{name}.png", (cell[0] - 3 * (1 - i % 2), cell[1] - 3), (0.5, 0.35)), at)
         label(im, names[lang == "en"], (at[0] + 18, at[1] + (18 if i else cell[1] - 57)), 20)
     return im
 
@@ -106,10 +107,14 @@ def signature(im, margin, bottom):
     draw.text((im.width - margin - by.getlength("Syubadubin Studios"), bottom - 29), "Syubadubin Studios", font=by, fill=SOFT)
 
 
+WAITING = []
+SAVING = ThreadPoolExecutor(6)  # packing a PNG takes longer than drawing it
+
+
 def save(im, lang, name):
     folder = KIT / lang
     folder.mkdir(exist_ok=True)
-    im.save(folder / f"{name}.jpg", quality=90, optimize=True, progressive=True)
+    WAITING.append(SAVING.submit(im.save, folder / f"{name}.png", optimize=True))
 
 
 def tall(entry, lang, size, foot=0):
@@ -191,12 +196,12 @@ def page(lang):
            "| {} | {} | {} |".format(*p["table"]), "|---|---|---|", *("| {} | {} | {} |".format(*row) for row in p["rows"]), "", f"## {p['tag']}", "", f"`{p['tags']}`", "", f"## {p['posts']}", ""]
     for e in DATA["posts"]:
         w = e[lang]
-        out += [f"### {e['file'][:2]} · {w['title']}", "", f"*{kinds[e['kind']]}*", "", f"![{w['alt']}]({e['file']}.jpg)", "", *(f"> {line}".rstrip() for line in w["caption"].split("\n")), ""]
-    out += [f"## {p['stories']}", "", "| " + " | ".join(f"![{e[lang]['alt']}]({e['file']}.jpg)" for e in DATA["stories"]) + " |", "|---|---|",
+        out += [f"### {e['file'][:2]} · {w['title']}", "", f"*{kinds[e['kind']]}*", "", f"![{w['alt']}]({e['file']}.png)", "", *(f"> {line}".rstrip() for line in w["caption"].split("\n")), ""]
+    out += [f"## {p['stories']}", "", "| " + " | ".join(f"![{e[lang]['alt']}]({e['file']}.png)" for e in DATA["stories"]) + " |", "|---|---|",
             "| " + " | ".join(f"{e[lang]['title']} ({kinds[e['kind']].lower()})" for e in DATA["stories"]) + " |", "", f"## {p['wide']}", ""]
     for e in DATA["wide"]:
-        out += [f"![{e[lang]['title']}. {e[lang]['text']}]({e['file']}.jpg)", "", f"**{e[lang]['title']}.** {e[lang]['text']}", ""]
-    out += [f"## {p['banner']}", "", f"![{DATA['banner'][lang]['alt']}](banner.jpg)", "", f"## {p['again']}", "", p["how"], "", f"**{CREDIT}**", ""]
+        out += [f"![{e[lang]['title']}. {e[lang]['text']}]({e['file']}.png)", "", f"**{e[lang]['title']}.** {e[lang]['text']}", ""]
+    out += [f"## {p['banner']}", "", f"![{DATA['banner'][lang]['alt']}](banner.png)", "", f"## {p['again']}", "", p["how"], "", f"**{CREDIT}**", ""]
     (KIT / lang / "README.md").write_text("\n".join(out), "utf-8", newline="\n")
 
 
@@ -210,7 +215,10 @@ def main():
             wide(entry, lang)
         banner(DATA["banner"], lang)
         page(lang)
-        print(lang, len(list((KIT / lang).glob("*.jpg"))), "pictures")
+    for picture in WAITING:
+        picture.result()  # also reports a picture that could not be written
+    for lang in WORDS:
+        print(lang, len(list((KIT / lang).glob("*.png"))), "pictures")
 
 
 if __name__ == "__main__":

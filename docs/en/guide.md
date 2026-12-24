@@ -4,7 +4,7 @@
 
 ## Starting out
 
-![The title screen](../screenshots/menu-en.webp)
+![The title screen](../screenshots/menu-en.png)
 
 **New expedition** asks four things:
 
@@ -46,7 +46,7 @@ The six clouds in the lower left are health, food, water, rest, warmth and coura
 
 ## Camp
 
-![Cooking](../screenshots/cook-en.webp)
+![Cooking](../screenshots/cook-en.png)
 
 Tents and fires are only allowed at the tent icons on the map. Press **B** at a camp to pitch, light, craft and cook. A pot is ready in the golden part of the bar: skill widens it. Sleeping in a tent by a fire restores the most, and heals.
 
@@ -54,13 +54,13 @@ Boil river water before you drink it: one time in three it will make you ill.
 
 ## The camera
 
-![Matching an old photograph](../screenshots/echo-en.webp)
+![Matching an old photograph](../screenshots/echo-en.png)
 
 **P** raises the camera, the wheel zooms, a click takes the picture, and **Tab** opens focus, blur, exposure and four looks. Animals are scored on size in the frame, sharpness, angle and behaviour. Move quietly: they hear running from almost 30 metres away.
 
 **Echo photographs** show the old print in the corner. Stand where the photographer stood and face the same way. The cloud under the print fills with gold as you get closer.
 
-![Wildlife journal](../screenshots/species-en.webp)
+![Wildlife journal](../screenshots/species-en.png)
 
 ## Pamali
 
@@ -80,17 +80,17 @@ You cannot fight it, and never need to.
 - **The Mist** passes within a minute or so. The trail and the lamp are your friends.
 - **A leopard** is only an animal. Do not run. Face it, back away, use the lamp.
 
-![Genderuwo](../screenshots/giant.webp)
+![Genderuwo](../screenshots/giant.png)
 
 ## Finding your way
 
-![The map](../screenshots/map-en.webp)
+![The map](../screenshots/map-en.png)
 
 Paler means higher. Dotted yellow lines are trails; white ones are old trails you uncovered. The compass at the top shows bearings: N is north.
 
 ## Hiking together
 
-![Another hiker in the fields](../screenshots/coop.webp)
+![Another hiker in the fields](../screenshots/coop.png)
 
 Everyone joins the same server with the same six-character code. What one person discovers, everyone has discovered. Health, packs and conversations are your own. Shared expeditions are not saved.
 

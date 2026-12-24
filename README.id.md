@@ -2,7 +2,7 @@
 
 Bahasa Indonesia · **[English](README.md)**
 
-![Mencocokkan foto tahun 1979 di Curug Sangkala](docs/screenshots/echo.webp)
+![Mencocokkan foto tahun 1979 di Curug Sangkala](docs/screenshots/echo.png)
 
 Game 3D tentang mendaki, bertahan hidup, dan memecahkan misteri di pegunungan berkabut Jawa Barat. Seorang fotografer satwa sudah tiga hari hilang di Lembah Kabut. Kamu naik sebagai Arga, pendaki profesional dan relawan SAR, atau Kirana, fotografer satwa. Yang satu lagi ikut menemanimu.
 
@@ -10,9 +10,9 @@ Jalan ke atas melewati sawah, hutan bambu, jembatan gantung tua, dan danau yang 
 
 | | |
 |---|---|
-| ![Fajar di Cikabut](docs/screenshots/dawn.webp) | ![Matahari terbit di atas awan](docs/screenshots/summit.webp) |
+| ![Fajar di Cikabut](docs/screenshots/dawn.png) | ![Matahari terbit di atas awan](docs/screenshots/summit.png) |
 | Setiap ekspedisi dimulai saat fajar di tepi sawah | Hadiah bagi yang sampai di Puncak Sangkala sebelum matahari terbit |
-| ![Memasak di Kemah Situ Leungit](docs/screenshots/cook.webp) | ![Sosok di antara pepohonan](docs/screenshots/spirit.webp) |
+| ![Memasak di Kemah Situ Leungit](docs/screenshots/cook.png) | ![Sosok di antara pepohonan](docs/screenshots/spirit.png) |
 | Nasi liwet di atas api unggun | Ada yang bersiul setelah gelap |
 
 ## Yang membuatnya berbeda

@@ -1,4 +1,4 @@
-![Indo Wild Hike](https://raw.githubusercontent.com/SyubadubinStudios/Indo.Wild.Hike/main/docs/marketing/id/banner.jpg)
+![Indo Wild Hike](https://raw.githubusercontent.com/SyubadubinStudios/Indo.Wild.Hike/main/docs/marketing/id/banner.png)
 
 **Bahasa Indonesia** · [English below](#english)
 

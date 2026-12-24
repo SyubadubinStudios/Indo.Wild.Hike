@@ -23,7 +23,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Ilustrasi*
 
-![Dua pendaki memandang lembah berkabut saat matahari terbit](01-tiga-hari.jpg)
+![Dua pendaki memandang lembah berkabut saat matahari terbit](01-tiga-hari.png)
 
 > Izinnya hanya untuk satu malam. Itu tiga hari yang lalu. 🌫️
 >
@@ -35,7 +35,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Cuplikan dalam game*
 
-![Foto tua tahun 1979 dicocokkan dengan Curug Sangkala](02-foto-gema.jpg)
+![Foto tua tahun 1979 dicocokkan dengan Curug Sangkala](02-foto-gema.png)
 
 > Tiga foto dari tahun 1979. Satu kampung yang tidak ada di peta mana pun. 📷
 >
@@ -45,7 +45,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Ilustrasi*
 
-![Pendaki dengan senter di hutan malam, sosok putih jauh di antara pepohonan](03-jangan-bersiul.jpg)
+![Pendaki dengan senter di hutan malam, sosok putih jauh di antara pepohonan](03-jangan-bersiul.png)
 
 > Kamu juga pernah dilarang bersiul malam-malam? 🌑
 >
@@ -57,7 +57,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Cuplikan dalam game*
 
-![Sosok besar dengan mata membara di padang malam](04-bukan-kunang.jpg)
+![Sosok besar dengan mata membara di padang malam](04-bukan-kunang.png)
 
 > Bau ubi bakar, padahal tidak ada yang memasak. 🔥
 >
@@ -67,7 +67,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Cuplikan dalam game*
 
-![Arga dan Kirana duduk di api unggun tepi danau pada malam hari](05-nasi-liwet.jpg)
+![Arga dan Kirana duduk di api unggun tepi danau pada malam hari](05-nasi-liwet.png)
 
 > Resep selamat semalam di Situ Leungit: kayu kering, air yang sudah direbus, nasi liwet, dan teman yang pandai bercerita. 🍚
 >
@@ -77,7 +77,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Ilustrasi*
 
-![Fotografer memotret macan tutul jawa dari balik pakis](06-berburu-kamera.jpg)
+![Fotografer memotret macan tutul jawa dari balik pakis](06-berburu-kamera.png)
 
 > Macan tutul jawa adalah kucing besar terakhir di Pulau Jawa. Di game ini ia bukan sasaran, melainkan pertemuan. 🐆
 >
@@ -87,7 +87,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Cuplikan dalam game*
 
-![Delapan satwa Jawa di dalam game](07-delapan-satwa.jpg)
+![Delapan satwa Jawa di dalam game](07-delapan-satwa.png)
 
 > Owa jawa, macan tutul, kijang, babi hutan, elang jawa, trenggiling, merak hijau, dan luwak. Masing-masing punya jam, tempat, dan cara sendiri untuk menghindarimu. 🌿
 >
@@ -97,7 +97,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Cuplikan dalam game*
 
-![Dua pendaki memandang matahari terbit dari puncak](08-puncak.jpg)
+![Dua pendaki memandang matahari terbit dari puncak](08-puncak.png)
 
 > Tidak ada harta di puncak. Hanya matahari, angin, dan teman yang ikut naik. ⛰️
 >
@@ -107,7 +107,7 @@ Biarkan tanda itu tetap terlihat.
 
 *Cuplikan dalam game*
 
-![Kirana dan Arga di depan Curug Sangkala](09-arga-atau-kirana.jpg)
+![Kirana dan Arga di depan Curug Sangkala](09-arga-atau-kirana.png)
 
 > Arga, pendaki dan relawan SAR dari Bandung, tidak percaya hantu. Kirana, fotografer satwa dari Garut, besar dengan cerita gamelan dari lembah. 🎒
 >
@@ -115,43 +115,43 @@ Biarkan tanda itu tetap terlihat.
 
 ## Story
 
-| ![Dua pendaki di api unggun, sepasang mata di kabut di atas mereka](story-api-unggun.jpg) | ![Dua pendaki di puncak saat matahari terbit](story-puncak.jpg) |
+| ![Dua pendaki di api unggun, sepasang mata di kabut di atas mereka](story-api-unggun.png) | ![Dua pendaki di puncak saat matahari terbit](story-puncak.png) |
 |---|---|
 | Jangan sampai apimu padam (ilustrasi) | Sampai jumpa di puncak (cuplikan dalam game) |
 
 ## Cuplikan layar dengan keterangan
 
-![Kampung Cikabut saat fajar. Setiap ekspedisi dimulai di tepi sawah ini.](layar-fajar.jpg)
+![Kampung Cikabut saat fajar. Setiap ekspedisi dimulai di tepi sawah ini.](layar-fajar.png)
 
 **Kampung Cikabut saat fajar.** Setiap ekspedisi dimulai di tepi sawah ini.
 
-![Rini, jagawana. Warga lembah punya jadwal sendiri, dan tidak menceritakan semuanya.](layar-percakapan.jpg)
+![Rini, jagawana. Warga lembah punya jadwal sendiri, dan tidak menceritakan semuanya.](layar-percakapan.png)
 
 **Rini, jagawana.** Warga lembah punya jadwal sendiri, dan tidak menceritakan semuanya.
 
-![Badai di Leuweung Awi. Basah berarti dingin, dan tanah miring jadi licin.](layar-badai.jpg)
+![Badai di Leuweung Awi. Basah berarti dingin, dan tanah miring jadi licin.](layar-badai.png)
 
 **Badai di Leuweung Awi.** Basah berarti dingin, dan tanah miring jadi licin.
 
-![Situ Leungit, danau yang bernapas. Kabut bisa menutup dalam hitungan detik. Ingat jalan ke api terdekat.](layar-danau.jpg)
+![Situ Leungit, danau yang bernapas. Kabut bisa menutup dalam hitungan detik. Ingat jalan ke api terdekat.](layar-danau.png)
 
 **Situ Leungit, danau yang bernapas.** Kabut bisa menutup dalam hitungan detik. Ingat jalan ke api terdekat.
 
-![Tebing Karang Hawu. Atur tenagamu. Di tengah tebing tidak ada tempat untuk istirahat.](layar-tebing.jpg)
+![Tebing Karang Hawu. Atur tenagamu. Di tengah tebing tidak ada tempat untuk istirahat.](layar-tebing.png)
 
 **Tebing Karang Hawu.** Atur tenagamu. Di tengah tebing tidak ada tempat untuk istirahat.
 
-![Kampung Suwung. Tidak ada di peta mana pun. Ucapkan punten sebelum masuk.](layar-suwung.jpg)
+![Kampung Suwung. Tidak ada di peta mana pun. Ucapkan punten sebelum masuk.](layar-suwung.png)
 
 **Kampung Suwung.** Tidak ada di peta mana pun. Ucapkan punten sebelum masuk.
 
-![Peta kontur, bukan panah penunjuk. Di mode tersulit, posisimu pun tidak ditandai.](layar-peta.jpg)
+![Peta kontur, bukan panah penunjuk. Di mode tersulit, posisimu pun tidak ditandai.](layar-peta.png)
 
 **Peta kontur, bukan panah penunjuk.** Di mode tersulit, posisimu pun tidak ditandai.
 
 ## Banner
 
-![Dua pendaki menyeberangi jembatan gantung di atas ngarai berkabut](banner.jpg)
+![Dua pendaki menyeberangi jembatan gantung di atas ngarai berkabut](banner.png)
 
 ## Membuat ulang
 

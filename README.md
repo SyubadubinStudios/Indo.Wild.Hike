@@ -2,7 +2,7 @@
 
 **[Bahasa Indonesia](README.id.md)** · English
 
-![Matching a 1979 photograph at Sangkala Falls](docs/screenshots/echo-en.webp)
+![Matching a 1979 photograph at Sangkala Falls](docs/screenshots/echo-en.png)
 
 A 3D hiking, survival and mystery game set in the misty mountains of West Java. A wildlife photographer has been missing for three days in the Valley of Mist. You go up as Arga, a professional hiker and rescue volunteer, or Kirana, a wildlife photographer, and the other one comes with you.
 
@@ -10,9 +10,9 @@ The way up runs through rice fields, bamboo forest, an old rope bridge and a lak
 
 | | |
 |---|---|
-| ![Dawn in Cikabut](docs/screenshots/dawn.webp) | ![Sunrise above the clouds](docs/screenshots/summit.webp) |
+| ![Dawn in Cikabut](docs/screenshots/dawn.png) | ![Sunrise above the clouds](docs/screenshots/summit.png) |
 | Every expedition starts at dawn in the rice fields | The reward for climbing to Sangkala Summit before sunrise |
-| ![Cooking at Lost Lake Camp](docs/screenshots/cook-en.webp) | ![A figure between the trees](docs/screenshots/spirit.webp) |
+| ![Cooking at Lost Lake Camp](docs/screenshots/cook-en.png) | ![A figure between the trees](docs/screenshots/spirit.png) |
 | Nasi liwet over the campfire | Someone whistled after dark |
 
 ## What makes it different

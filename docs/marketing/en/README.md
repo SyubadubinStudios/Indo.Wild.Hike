@@ -22,7 +22,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *Illustration*
 
-![Two hikers look out over a misty valley at sunrise](01-tiga-hari.jpg)
+![Two hikers look out over a misty valley at sunrise](01-tiga-hari.png)
 
 > The permit was for one night. That was three days ago. 🌫️
 >
@@ -34,7 +34,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *In-game*
 
-![An old photograph from 1979 held up against Sangkala Falls](02-foto-gema.jpg)
+![An old photograph from 1979 held up against Sangkala Falls](02-foto-gema.png)
 
 > Three photographs from 1979. One village that is on no map. 📷
 >
@@ -44,7 +44,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *Illustration*
 
-![A hiker with a flashlight in a night forest, a pale figure far between the trees](03-jangan-bersiul.jpg)
+![A hiker with a flashlight in a night forest, a pale figure far between the trees](03-jangan-bersiul.png)
 
 > Ask anyone who grew up in Indonesia: you do not whistle at night. 🌑
 >
@@ -56,7 +56,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *In-game*
 
-![A huge figure with ember eyes on a night meadow](04-bukan-kunang.jpg)
+![A huge figure with ember eyes on a night meadow](04-bukan-kunang.png)
 
 > You smell roasted yam, and nobody is cooking. 🔥
 >
@@ -66,7 +66,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *In-game*
 
-![Arga and Kirana by a lakeside campfire at night](05-nasi-liwet.jpg)
+![Arga and Kirana by a lakeside campfire at night](05-nasi-liwet.png)
 
 > How to get through a night at Lost Lake: dry wood, boiled water, a pot of nasi liwet and a friend with good stories. 🍚
 >
@@ -76,7 +76,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *Illustration*
 
-![A photographer behind ferns takes a picture of a Javan leopard](06-berburu-kamera.jpg)
+![A photographer behind ferns takes a picture of a Javan leopard](06-berburu-kamera.png)
 
 > The Javan leopard is the last big cat of Java. In this game it is never a target, only an encounter. 🐆
 >
@@ -86,7 +86,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *In-game*
 
-![Eight animals of Java in the game](07-delapan-satwa.jpg)
+![Eight animals of Java in the game](07-delapan-satwa.png)
 
 > Javan gibbon, leopard, muntjac, wild boar, hawk-eagle, pangolin, green peafowl and civet. Each has its own hours, its own places and its own way of avoiding you. 🌿
 >
@@ -96,7 +96,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *In-game*
 
-![Two hikers watch the sun rise from the summit](08-puncak.jpg)
+![Two hikers watch the sun rise from the summit](08-puncak.png)
 
 > There is no treasure at the top. Only the sun, the wind and the friend who came along. ⛰️
 >
@@ -106,7 +106,7 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 *In-game*
 
-![Kirana and Arga in front of Sangkala Falls](09-arga-atau-kirana.jpg)
+![Kirana and Arga in front of Sangkala Falls](09-arga-atau-kirana.png)
 
 > Arga, a hiker and rescue volunteer from Bandung, does not believe in ghosts. Kirana, a wildlife photographer from Garut, grew up on stories of a gamelan in the valley. 🎒
 >
@@ -114,43 +114,43 @@ Pictures ready to post, with their captions. Those marked **In-game** show the g
 
 ## Stories
 
-| ![Two hikers at a campfire, a pair of eyes in the fog above them](story-api-unggun.jpg) | ![Two hikers on the summit at sunrise](story-puncak.jpg) |
+| ![Two hikers at a campfire, a pair of eyes in the fog above them](story-api-unggun.png) | ![Two hikers on the summit at sunrise](story-puncak.png) |
 |---|---|
 | Keep the fire burning (illustration) | See you at the top (in-game) |
 
 ## Screenshots with captions
 
-![Cikabut at dawn. Every expedition starts at the edge of these fields.](layar-fajar.jpg)
+![Cikabut at dawn. Every expedition starts at the edge of these fields.](layar-fajar.png)
 
 **Cikabut at dawn.** Every expedition starts at the edge of these fields.
 
-![Rini, the ranger. The people of the valley keep their own hours, and do not tell you everything.](layar-percakapan.jpg)
+![Rini, the ranger. The people of the valley keep their own hours, and do not tell you everything.](layar-percakapan.png)
 
 **Rini, the ranger.** The people of the valley keep their own hours, and do not tell you everything.
 
-![Storm in the bamboo forest. Wet means cold, and slopes turn slippery.](layar-badai.jpg)
+![Storm in the bamboo forest. Wet means cold, and slopes turn slippery.](layar-badai.png)
 
 **Storm in the bamboo forest.** Wet means cold, and slopes turn slippery.
 
-![Lost Lake breathes. The mist can close within seconds. Remember the way to the nearest fire.](layar-danau.jpg)
+![Lost Lake breathes. The mist can close within seconds. Remember the way to the nearest fire.](layar-danau.png)
 
 **Lost Lake breathes.** The mist can close within seconds. Remember the way to the nearest fire.
 
-![Karang Hawu Cliff. Spend your strength well. There is no resting halfway up.](layar-tebing.jpg)
+![Karang Hawu Cliff. Spend your strength well. There is no resting halfway up.](layar-tebing.png)
 
 **Karang Hawu Cliff.** Spend your strength well. There is no resting halfway up.
 
-![The village of Suwung. It is on no map. Say punten before you enter.](layar-suwung.jpg)
+![The village of Suwung. It is on no map. Say punten before you enter.](layar-suwung.png)
 
 **The village of Suwung.** It is on no map. Say punten before you enter.
 
-![Contours instead of arrows. In the hardest mode, not even your own position is marked.](layar-peta.jpg)
+![Contours instead of arrows. In the hardest mode, not even your own position is marked.](layar-peta.png)
 
 **Contours instead of arrows.** In the hardest mode, not even your own position is marked.
 
 ## Banner
 
-![Two hikers cross a rope bridge above a misty gorge](banner.jpg)
+![Two hikers cross a rope bridge above a misty gorge](banner.png)
 
 ## Making them again
 

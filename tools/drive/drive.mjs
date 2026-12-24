@@ -1,6 +1,6 @@
 // Drives the real desktop app over the DevTools protocol: runs steps, saves screenshots, prints page errors.
 //   node tools/drive/drive.mjs <output folder> <step> ...
-// Steps: size:<width>x<height>  shot:<name>  photo:<name> (the in-game camera, without interface)  js:<expression>  key:<code>[:ms]  click:<visible text>  wait:<ms>  until:<expression>
+// Steps: size:<width>x<height>  shot:<name> (PNG)  photo:<name> (the in-game camera, without interface, JPEG)  js:<expression>  key:<code>[:ms]  click:<visible text>  wait:<ms>  until:<expression>
 // Start the app first with WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222 and IWH_DATA set to a throwaway folder.
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -62,8 +62,8 @@ for (const step of steps) {
     const base64 = await run('iwh.shoot().then((s) => btoa(Array.from(s.image, (b) => String.fromCharCode(b)).join("")))');
     await writeFile(`${folder}/${value}.jpg`, Buffer.from(base64, 'base64'));
   } else if (kind === 'shot') {
-    const { result } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88 });
-    await writeFile(`${folder}/${value}.jpg`, Buffer.from(result.data, 'base64'));
+    const { result } = await send('Page.captureScreenshot', { format: 'png' });
+    await writeFile(`${folder}/${value}.png`, Buffer.from(result.data, 'base64'));
   } else throw new Error(`Unknown step ${step}`);
 }
 socket.close();
