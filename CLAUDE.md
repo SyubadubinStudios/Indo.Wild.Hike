@@ -33,6 +33,7 @@ python tools/marketing/build_posts.py                 # words in tools/marketing
 - Warnings are errors. Package versions are central in `Directory.Packages.props`; npm versions are pinned exactly.
 - Set `IWH_DATA` to a temporary folder when launching the game for testing, so real saves are not touched.
 - `IWH_SELFTEST=<file.json>` makes any build start an expedition, write a report and a picture, and quit. The release workflow relies on it.
+- `build.yml` tests every push on Windows and Ubuntu; `release.yml` (by hand, or tag `v*`) builds, installs and self-tests every package, macOS included. Terrain is only baked and compared on Windows, because floating point differs in the last digit elsewhere.
 - `tools/drive/drive.mjs` drives the running WPF app over the DevTools protocol and takes screenshots; usage is in `docs/en/development.md`.
 
 ## Architecture

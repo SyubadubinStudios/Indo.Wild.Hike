@@ -62,7 +62,7 @@ dotnet run --project src/IndoWildHike.Server -c Release --urls http://0.0.0.0:51
 
 Version 0.1 contains the complete first region and its expedition. It has been built, tested and played on Windows 11 with integrated graphics (Intel UHD 620, 1366×768): about 39 fps on Medium and 48 fps on Low.
 
-The Windows installer was installed, played and removed again on that machine. The Linux and macOS packages build, but nobody has run them on those systems yet. [Progress.md](Progress.md) lists exactly what has and has not been checked.
+The Windows installer was installed, played and removed again on that machine. The Linux and macOS packages were installed on GitHub's machines, where the game started and drew the valley by itself; nobody has played it there yet. [Progress.md](Progress.md) lists exactly what has and has not been checked.
 
 ## Documentation
 

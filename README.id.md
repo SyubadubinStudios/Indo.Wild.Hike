@@ -62,7 +62,7 @@ dotnet run --project src/IndoWildHike.Server -c Release --urls http://0.0.0.0:51
 
 Versi 0.1 berisi wilayah pertama beserta ekspedisinya secara lengkap. Game ini sudah dibangun, diuji, dan dimainkan di Windows 11 dengan grafis bawaan (Intel UHD 620, 1366×768): sekitar 39 fps pada kualitas Sedang dan 48 fps pada Rendah.
 
-Installer Windows sudah dipasang, dimainkan, dan dihapus lagi di komputer itu. Paket Linux dan macOS berhasil dibuat, tetapi belum ada yang menjalankannya di sistem tersebut. [Progress.md](Progress.md) merinci apa saja yang sudah dan belum diperiksa.
+Installer Windows sudah dipasang, dimainkan, dan dihapus lagi di komputer itu. Paket Linux dan macOS sudah dipasang di mesin milik GitHub, dan di sana game terbuka serta menampilkan lembah dengan sendirinya; belum ada orang yang memainkannya di sistem itu. [Progress.md](Progress.md) merinci apa saja yang sudah dan belum diperiksa.
 
 ## Dokumentasi
 

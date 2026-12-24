@@ -78,7 +78,7 @@ python packaging/package.py osx-x64
 
 The packages contain .NET, so players install nothing else, apart from WebView2 on some copies of Windows 10 (the installer fetches it) and WebKitGTK on Linux (the `.deb` asks for it). Give Mac players the `.dmg`: only a Mac can sign the application, and macOS calls an unsigned download damaged.
 
-`.github/workflows/release.yml` makes all of them on their own systems, installs each one and lets the game play itself. Start it by hand under *Actions*, or push a tag such as `v0.1.0` to get a draft release with every file attached. The version is in `Directory.Build.props`.
+`.github/workflows/release.yml` makes all of them on their own systems, installs each one and lets the game play itself. Start it by hand under *Actions*, which takes ten to thirty minutes because GitHub is often short of Macs, or push a tag such as `v0.1.0` to get a draft release with every file attached. The version is in `Directory.Build.props`.
 
 To check an installed game yourself, set `IWH_SELFTEST` to a file name before you start it. The game begins an expedition, writes a report and a picture there after about twenty seconds, and closes:
 

@@ -39,14 +39,16 @@ Version / Versi **0.1**, 24 December / Desember 2026. The road ahead / Rencana b
 | | Package / Paket | Checked / Diperiksa |
 |---|---|---|
 | Windows x64 | ✅ `setup.exe`, 86 MB | ✅ Installed, played by itself, removed; saves stayed. Windows 11 / Dipasang, bermain sendiri, dihapus; simpanan tetap ada. Windows 11 |
-| Linux x64 | ✅ `.deb` 63 MB, `.tar.gz` 77 MB, made on Windows / dibuat di Windows | 🟡 Contents and permissions only; never run on Linux / Baru isi dan izinnya; belum pernah dijalankan di Linux |
-| macOS arm64, x64 | 🟡 `.zip` made on Windows; the `.dmg` needs a Mac / `.zip` dibuat di Windows; `.dmg` membutuhkan Mac | 🟡 Folder layout tried with the Windows build; never run on a Mac / Susunan folder dicoba dengan versi Windows; belum pernah dijalankan di Mac |
+| Linux x64 | ✅ `.deb` 63 MB, `.tar.gz` 77 MB | 🟡 The `.deb` was installed and played by itself on GitHub's Ubuntu 24.04, on a virtual screen / `.deb` dipasang dan bermain sendiri di Ubuntu 24.04 milik GitHub, di layar virtual |
+| macOS arm64, x64 | ✅ `.dmg` | 🟡 Both were installed and played by themselves on GitHub's Apple silicon Mac, the Intel version through Rosetta / Keduanya dipasang dan bermain sendiri di Mac Apple silicon milik GitHub, versi Intel lewat Rosetta |
 
-Not tried / Belum dicoba: the WebView2 download on a Windows 10 without it / pengunduhan WebView2 di Windows 10 yang belum memilikinya.
+"Played by itself" means: an expedition starts, the simulation runs, and a picture is drawn, for about twenty seconds. No person has played on Linux or macOS yet. Also not tried: sound, controls and speed there, `install.sh` from the `.tar.gz`, a real Intel Mac, the first-start warning of macOS, and the WebView2 download on a Windows 10 without it.
 
-`.github/workflows/build.yml` tests on all three systems, `release.yml` makes the installers there, installs them and lets the game play itself. Neither has run yet.
+*"Bermain sendiri" artinya: ekspedisi dimulai, simulasi berjalan, dan gambar tampil, selama sekitar dua puluh detik. Belum ada orang yang bermain di Linux atau macOS. Yang juga belum dicoba: suara, kendali, dan kecepatan di sana, `install.sh` dari `.tar.gz`, Mac Intel sungguhan, peringatan pertama macOS, dan pengunduhan WebView2 di Windows 10 yang belum memilikinya.*
 
-*`.github/workflows/build.yml` menguji di ketiga sistem, `release.yml` membuat installer di sana, memasangnya, dan membiarkan game bermain sendiri. Keduanya belum pernah berjalan.*
+`.github/workflows/build.yml` tests every push on Windows and Ubuntu. `release.yml` makes the installers on all three systems, runs the C# tests on macOS, installs the packages and lets the game play itself. Both pass.
+
+*`.github/workflows/build.yml` menguji setiap push di Windows dan Ubuntu. `release.yml` membuat installer di ketiga sistem, menjalankan tes C# di macOS, memasang paketnya, dan membiarkan game bermain sendiri. Keduanya lolos.*
 
 ## Measurements / Pengukuran
 

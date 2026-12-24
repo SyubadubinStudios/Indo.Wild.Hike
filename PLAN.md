@@ -17,7 +17,7 @@ The recommended MVP: a 4 km² region, Arga and Kirana, ten kinds of villagers, e
 The game is finished on one laptop. Before adding more, prove it on others.
 
 - [x] Installers for Windows, Linux and macOS, licence file, social media kit
-- [ ] Run and fix the Linux and macOS packages on real machines; decide on paid certificates for Windows and macOS
+- [ ] Play through on a real Linux computer and a real Mac; decide on paid certificates for Windows and macOS
 - [ ] Measure mid-range and high-end graphics cards against the targets: 1080p at 60 and 1440p at 60 fps
 - [ ] Play-test with people who have never seen it: time to the first campfire, where they get lost, when they are truly scared
 - [ ] Mix the sound with good speakers and with headphones
@@ -86,7 +86,7 @@ MVP yang direkomendasikan: wilayah 4 km², Arga dan Kirana, sepuluh jenis warga,
 Game ini selesai di satu laptop. Sebelum ditambah, buktikan dulu di komputer lain.
 
 - [x] Installer untuk Windows, Linux, dan macOS, berkas lisensi, bahan media sosial
-- [ ] Jalankan dan perbaiki paket Linux dan macOS di mesin sungguhan; putuskan soal sertifikat berbayar untuk Windows dan macOS
+- [ ] Mainkan sampai selesai di komputer Linux dan Mac sungguhan; putuskan soal sertifikat berbayar untuk Windows dan macOS
 - [ ] Ukur kartu grafis menengah dan atas terhadap target: 1080p 60 fps dan 1440p 60 fps
 - [ ] Uji main dengan orang yang belum pernah melihatnya: waktu sampai api unggun pertama, di mana mereka tersesat, kapan mereka benar-benar takut
 - [ ] Setel campuran suara dengan speaker bagus dan dengan headphone

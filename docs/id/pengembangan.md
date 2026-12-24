@@ -78,7 +78,7 @@ python packaging/package.py osx-x64
 
 Paketnya sudah berisi .NET, jadi pemain tidak perlu memasang apa pun lagi, kecuali WebView2 di sebagian Windows 10 (diunduh oleh installer) dan WebKitGTK di Linux (diminta oleh `.deb`). Berikan `.dmg` kepada pemain Mac: hanya Mac yang bisa menandatangani aplikasinya, dan macOS menyebut unduhan tanpa tanda tangan sebagai rusak.
 
-`.github/workflows/release.yml` membuat semuanya di sistem masing-masing, memasangnya, lalu membiarkan game bermain sendiri. Jalankan lewat *Actions*, atau kirim tag seperti `v0.1.0` untuk mendapat draf rilis dengan semua berkas terlampir. Versinya ada di `Directory.Build.props`.
+`.github/workflows/release.yml` membuat semuanya di sistem masing-masing, memasangnya, lalu membiarkan game bermain sendiri. Jalankan lewat *Actions* (sepuluh sampai tiga puluh menit, karena GitHub sering kekurangan Mac), atau kirim tag seperti `v0.1.0` untuk mendapat draf rilis dengan semua berkas terlampir. Versinya ada di `Directory.Build.props`.
 
 Untuk memeriksa sendiri game yang sudah terpasang, isi `IWH_SELFTEST` dengan nama berkas sebelum membukanya. Game memulai ekspedisi, menulis laporan dan satu gambar di sana setelah sekitar dua puluh detik, lalu menutup diri:
 
